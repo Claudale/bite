@@ -1,0 +1,2226 @@
+{
+ "los-locos": {
+  "nome": "Los Locos",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Cadelbosco di Sopra",
+    "lat": 44.7633042,
+    "lng": 10.5979172
+   },
+   {
+    "nome": "Reggio Emilia – Via Spaggiari",
+    "lat": 44.6767587,
+    "lng": 10.6408874
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 2,
+  "tornerei": "Forse",
+  "consiglio": "Da asporto",
+  "descrizione": "Pizza normale, ma il pomodoro è un po' acido. A domicilio arriva con grande ritardo.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "il-mulino": {
+  "nome": "Il Mulino",
+  "catena": false,
+  "luogo": "Via Don Pellegrino d'Oglio 2/D, Cadelbosco di Sopra",
+  "sedi": [
+   {
+    "nome": "Via Don Pellegrino d'Oglio 2/D, Cadelbosco di Sopra",
+    "lat": 44.7625431,
+    "lng": 10.5960238
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Pizza da asporto"
+  ],
+  "prezzo": 2,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "Pizza normale, prezzi un po' più alti della concorrenza.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-calabrisella": {
+  "nome": "La Calabrisella",
+  "catena": false,
+  "luogo": "Via C. Colombo 81, Cadelbosco di Sopra",
+  "sedi": [
+   {
+    "nome": "Via C. Colombo 81, Cadelbosco di Sopra",
+    "lat": 44.7733536,
+    "lng": 10.6047363
+   }
+  ],
+  "voto": 4,
+  "voti": {},
+  "categorie": [
+   "Pizza da asporto"
+  ],
+  "prezzo": 2,
+  "tornerei": "No",
+  "consiglio": "",
+  "descrizione": "Pizza pesante. A domicilio arriva con grandissimo ritardo.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-perla": {
+  "nome": "La Perla",
+  "catena": false,
+  "luogo": "Via Mons. Saccani 6, Cadelbosco di Sopra",
+  "sedi": [
+   {
+    "nome": "Via Mons. Saccani 6, Cadelbosco di Sopra",
+    "lat": 44.7629056,
+    "lng": 10.5985977
+   }
+  ],
+  "voto": 6.5,
+  "voti": {
+   "Pizza": 6,
+   "Pesce": 7
+  },
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto",
+   "Pesce",
+   "Pranzo di lavoro"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Ristorante completo, c'è di tutto. Pizza discreta, pesce meglio. Aperto anche a pranzo con menu pausa pranzo.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-piola": {
+  "nome": "La Piola",
+  "catena": false,
+  "luogo": "Via Mario Calderini 5/b, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Mario Calderini 5/b, Reggio Emilia",
+    "lat": 44.6975163,
+    "lng": 10.6329415
+   }
+  ],
+  "voto": 10,
+  "voti": {},
+  "categorie": [
+   "Pizza da asporto",
+   "Pizza al tegamino"
+  ],
+  "prezzo": 2,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Pizza al tegamino spettacolare.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "oro-nero": {
+  "nome": "Oro Nero",
+  "catena": false,
+  "luogo": "Via dei Gonzaga 211, Sesso (RE)",
+  "sedi": [
+   {
+    "nome": "Via dei Gonzaga 211, Sesso (RE)",
+    "lat": 44.7471398,
+    "lng": 10.6047908
+   }
+  ],
+  "voto": 1,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 3,
+  "tornerei": "Decisamente no",
+  "consiglio": "",
+  "descrizione": "Più che pizze fanno lavatrici.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "saloon": {
+  "nome": "Saloon",
+  "catena": false,
+  "luogo": "Via S. Biagio 9, Castelnovo di Sotto",
+  "sedi": [
+   {
+    "nome": "Via S. Biagio 9, Castelnovo di Sotto",
+    "lat": 44.8068428,
+    "lng": 10.5662346
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto",
+   "Pizza al tegamino"
+  ],
+  "prezzo": 2,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Ottima pizza al tegamino.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "piccola-piedigrotta": {
+  "nome": "Piccola Piedigrotta",
+  "catena": false,
+  "luogo": "Piazza XXV Aprile 1, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Piazza XXV Aprile 1, Reggio Emilia",
+    "lat": 44.7011223,
+    "lng": 10.6282855
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Ottima pizza, ma la posizione è scomoda.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "piedigrotta": {
+  "nome": "Piedigrotta",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Piedigrotta 2 – Via Emilia all'Ospizio 50",
+    "lat": 44.6929551,
+    "lng": 10.6477807
+   },
+   {
+    "nome": "Piedigrotta 3 – Via Emilia all'Ospizio 65c",
+    "lat": 44.6911252,
+    "lng": 10.6514528
+   }
+  ],
+  "voto": 7.5,
+  "voti": {
+   "Pizza": 8,
+   "Pesce": 7
+  },
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto",
+   "Pesce"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Ottima pizza. Fanno anche pesce.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "l-angolo-di-napoli": {
+  "nome": "L'Angolo di Napoli",
+  "catena": false,
+  "luogo": "Viale Umberto I 65, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Viale Umberto I 65, Reggio Emilia",
+    "lat": 44.6844389,
+    "lng": 10.6231012
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Ottima pizza.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "pirru": {
+  "nome": "Pirru",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Reggio Emilia – Via Guido da Castello",
+    "lat": 44.6963348,
+    "lng": 10.6280892
+   },
+   {
+    "nome": "Scandiano – Via Vallisneri",
+    "lat": 44.5996867,
+    "lng": 10.6885235
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Ottima pizza.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "pizzium": {
+  "nome": "Pizzium",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Reggio Emilia – Corso Garibaldi 24",
+    "lat": 44.6966226,
+    "lng": 10.6271924
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Ottima pizza.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "trattoria-del-buontempone": {
+  "nome": "Trattoria del Buontempone",
+  "catena": false,
+  "luogo": "Viale Regina Margherita 53, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Viale Regina Margherita 53, Reggio Emilia",
+    "lat": 44.709902,
+    "lng": 10.6409654
+   }
+  ],
+  "voto": 8.0,
+  "voti": {
+   "Pizza": 7.5,
+   "Pesce": 8.5
+  },
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto",
+   "Pesce"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Pizza nulla di speciale. Il miglior pesce tra le pizzerie.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "dicocibo": {
+  "nome": "Dicocibo",
+  "catena": false,
+  "luogo": "Via A. Einstein 11D/E, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via A. Einstein 11D/E, Reggio Emilia",
+    "lat": 44.6829777,
+    "lng": 10.6571285
+   }
+  ],
+  "voto": 10,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Personalmente la migliore pizzeria di Reggio. Appetizer \"fritti\" incredibili.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "pizzikotto": {
+  "nome": "Pizzikotto",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Reggio Emilia – Via Edison 8",
+    "lat": 44.6842423,
+    "lng": 10.6739986
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 2,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-valanza": {
+  "nome": "La Valanza",
+  "catena": false,
+  "luogo": "Via della Repubblica 49/B, Cavriago",
+  "sedi": [
+   {
+    "nome": "Via della Repubblica 49/B, Cavriago",
+    "lat": 44.6929603,
+    "lng": 10.5344768
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Pizza da asporto"
+  ],
+  "prezzo": 2,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-tarantella": {
+  "nome": "La Tarantella",
+  "catena": false,
+  "luogo": "Via Andrea Rivasi 78, Cavriago",
+  "sedi": [
+   {
+    "nome": "Via Andrea Rivasi 78, Cavriago",
+    "lat": 44.6970163,
+    "lng": 10.5211957
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Pizza da asporto"
+  ],
+  "prezzo": 2,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "canasta": {
+  "nome": "Canasta",
+  "catena": false,
+  "luogo": "Via Lazare Nicolas Carnot 8, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Lazare Nicolas Carnot 8, Reggio Emilia",
+    "lat": 44.7324361,
+    "lng": 10.6238061
+   }
+  ],
+  "voto": 7.0,
+  "voti": {
+   "Pizza": 7,
+   "Pesce": 7
+  },
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto",
+   "Pesce"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "tentazioni": {
+  "nome": "Tentazioni",
+  "catena": false,
+  "luogo": "Via Meuccio Ruini 2, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Meuccio Ruini 2, Reggio Emilia",
+    "lat": 44.7170015,
+    "lng": 10.6437141
+   }
+  ],
+  "voto": 7.0,
+  "voti": {
+   "Pizza": 6.5,
+   "Pesce": 7
+  },
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto",
+   "Pesce"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "welly-smash-burger": {
+  "nome": "Welly | Smash Burger",
+  "catena": false,
+  "luogo": "Corso Giuseppe Garibaldi 32, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Corso Giuseppe Garibaldi 32, Reggio Emilia",
+    "lat": 44.697656,
+    "lng": 10.6268404
+   }
+  ],
+  "voto": 10,
+  "voti": {},
+  "categorie": [
+   "Hamburger"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Panino incredibile, il miglior hamburger. Da provare lo Shy BBQ e la salsa Welly con i tenders di pollo.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "bandito-burrito-pub": {
+  "nome": "Bandito Burrito Pub",
+  "catena": false,
+  "luogo": "Via Lombardia 1, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Lombardia 1, Reggio Emilia",
+    "lat": 44.7120965,
+    "lng": 10.636771
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Pub",
+   "Hamburger"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "dag-a-dre": {
+  "nome": "Dag a Drè",
+  "catena": false,
+  "luogo": "Via Aspromonte 28, Cavriago",
+  "sedi": [
+   {
+    "nome": "Via Aspromonte 28, Cavriago",
+    "lat": 44.6925576,
+    "lng": 10.527738
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Hamburger"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "aloisius": {
+  "nome": "Aloisius",
+  "catena": false,
+  "luogo": "Via Mafalda di Savoia Assia 4, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Mafalda di Savoia Assia 4, Reggio Emilia",
+    "lat": 44.7164798,
+    "lng": 10.6216536
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Pub"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "lord-byron-pub": {
+  "nome": "Lord Byron Pub",
+  "catena": false,
+  "luogo": "Via della Repubblica 19, Cavriago",
+  "sedi": [
+   {
+    "nome": "Via della Repubblica 19, Cavriago",
+    "lat": 44.6944545,
+    "lng": 10.5294605
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Pub"
+  ],
+  "prezzo": 3,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "Prezzi troppo alti per quello che si mangia e si beve.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "sherlock-holmes-pub": {
+  "nome": "Sherlock Holmes Pub",
+  "catena": false,
+  "luogo": "Via Louis Pasteur 13/G, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Louis Pasteur 13/G, Reggio Emilia",
+    "lat": 44.683275,
+    "lng": 10.67524
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Pub"
+  ],
+  "prezzo": 3,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "Prezzi troppo alti per quello che si mangia e si beve.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "birreria-oktoberfest": {
+  "nome": "Birreria Oktoberfest",
+  "catena": false,
+  "luogo": "Via Ildebrando Pizzetti 2/D, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Ildebrando Pizzetti 2/D, Reggio Emilia",
+    "lat": 44.7036801,
+    "lng": 10.6067315
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Pub"
+  ],
+  "prezzo": 3,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "Prezzi troppo alti per quello che si mangia e si beve.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "cirenaica-osteriapub": {
+  "nome": "Cirenaica OsteriaPub",
+  "catena": false,
+  "luogo": "Via W. A. Mozart 41, Reggio Emilia (Massenzatico)",
+  "sedi": [
+   {
+    "nome": "Via W. A. Mozart 41, Reggio Emilia (Massenzatico)",
+    "lat": 44.714701,
+    "lng": 10.672967
+   }
+  ],
+  "voto": 5.5,
+  "voti": {},
+  "categorie": [
+   "Pub"
+  ],
+  "prezzo": 3,
+  "tornerei": "No",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "nerocarbone": {
+  "nome": "Nerocarbone",
+  "catena": false,
+  "luogo": "Via XXV Luglio 26, Calerno (Sant'Ilario d'Enza)",
+  "sedi": [
+   {
+    "nome": "Via XXV Luglio 26, Calerno (Sant'Ilario d'Enza)",
+    "lat": 44.7529028,
+    "lng": 10.4736778
+   }
+  ],
+  "voto": 9.5,
+  "voti": {},
+  "categorie": [
+   "Carne"
+  ],
+  "prezzo": 4,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Buona scelta di tagli di carne. Da provare assolutamente la picanha cruda affumicata al carbone nero con sale al carbone.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "steakbeerhouse": {
+  "nome": "Steakbeerhouse",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Bosco (Scandiano) – Via Jmre Nagy 2",
+    "lat": 44.6238178,
+    "lng": 10.6694235
+   },
+   {
+    "nome": "Montecchio Emilia – Via Einstein 6",
+    "lat": 44.697036,
+    "lng": 10.4691339
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Carne",
+   "Pub",
+   "Hamburger"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Buono ma nulla di eccezionale. Fanno anche smash burger.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "fornaciari": {
+  "nome": "Fornaciari",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Trattoria del Macellaio – Via Amendola 1",
+    "lat": 44.6884376,
+    "lng": 10.6591576
+   },
+   {
+    "nome": "Osteria del Macellaio – Via A. Frank 100",
+    "lat": 44.6306648,
+    "lng": 10.6877851
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Carne"
+  ],
+  "prezzo": 4,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Carne spettacolare.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "chacarero": {
+  "nome": "Chacarero",
+  "catena": false,
+  "luogo": "Via dell'Aeronautica 24, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via dell'Aeronautica 24, Reggio Emilia",
+    "lat": 44.7026093,
+    "lng": 10.6607611
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Carne",
+   "Argentino"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Provato tanto tempo fa. Il mojito più buono della mia vita.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-rotonda-dei-golosi": {
+  "nome": "La Rotonda dei Golosi",
+  "catena": false,
+  "luogo": "Via Lenin 2, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Lenin 2, Reggio Emilia",
+    "lat": 44.7083081,
+    "lng": 10.6846295
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Carne"
+  ],
+  "prezzo": 4,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "mcdonald-s": {
+  "nome": "McDonald's",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Via Copernico (Tien An Men)",
+    "lat": 44.7113123,
+    "lng": 10.6173306
+   },
+   {
+    "nome": "Via Emilia all'Ospizio 45",
+    "lat": 44.6928542,
+    "lng": 10.6465529
+   },
+   {
+    "nome": "Via Ricardo (Baragalla)",
+    "lat": 44.6666131,
+    "lng": 10.5979868
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Fast food",
+   "Hamburger"
+  ],
+  "prezzo": 1,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "burger-king": {
+  "nome": "Burger King",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Viale Città di Cutro",
+    "lat": 44.7221129,
+    "lng": 10.6222498
+   }
+  ],
+  "voto": 6,
+  "voti": {},
+  "categorie": [
+   "Fast food",
+   "Hamburger"
+  ],
+  "prezzo": 1,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "kfc": {
+  "nome": "KFC",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "I Petali",
+    "lat": 44.7148917,
+    "lng": 10.6509601
+   }
+  ],
+  "voto": 6,
+  "voti": {},
+  "categorie": [
+   "Fast food"
+  ],
+  "prezzo": 1,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "old-wild-west": {
+  "nome": "Old Wild West",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Via Gagarin 9",
+    "lat": 44.6684583,
+    "lng": 10.5995643
+   },
+   {
+    "nome": "I Petali",
+    "lat": 44.7151454,
+    "lng": 10.6510952
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Hamburger",
+   "Carne"
+  ],
+  "prezzo": 2,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "roadhouse": {
+  "nome": "Roadhouse",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "I Petali",
+    "lat": 44.7145981,
+    "lng": 10.6512126
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Carne",
+   "Hamburger"
+  ],
+  "prezzo": 2,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-piadineria": {
+  "nome": "La Piadineria",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Via dei Gonzaga 55",
+    "lat": 44.7234001,
+    "lng": 10.6214205
+   },
+   {
+    "nome": "I Petali",
+    "lat": 44.714701,
+    "lng": 10.6506093
+   },
+   {
+    "nome": "Via Copernico 26/C",
+    "lat": 44.7115129,
+    "lng": 10.6181762
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Piadine",
+   "Fast food"
+  ],
+  "prezzo": 2,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "giustospirito": {
+  "nome": "Giustospirito",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Reggio Emilia – Via F.lli Cervi 312",
+    "lat": 44.7178001,
+    "lng": 10.5750837
+   }
+  ],
+  "voto": 8.5,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto",
+   "Hamburger",
+   "Pub",
+   "Primi e cucina italiana",
+   "Panini"
+  ],
+  "prezzo": 2,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Fa quasi tutte le cucine: pizza, hamburger, pasta. Anche da asporto.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "il-favo": {
+  "nome": "Il Favo",
+  "catena": false,
+  "luogo": "Via A. Gramsci 10, Cadelbosco di Sopra",
+  "sedi": [
+   {
+    "nome": "Via A. Gramsci 10, Cadelbosco di Sopra",
+    "lat": 44.776053,
+    "lng": 10.633791
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "Cucina tradizionale normale, nulla di eccezionale.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-vecchia-reggio": {
+  "nome": "La Vecchia Reggio",
+  "catena": false,
+  "luogo": "Via Giovanni Rinaldi 126/10, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Giovanni Rinaldi 126/10, Reggio Emilia",
+    "lat": 44.7322096,
+    "lng": 10.5810126
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "tabarin": {
+  "nome": "Tabarin",
+  "catena": false,
+  "luogo": "Galleria Santa Maria 1/B, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Galleria Santa Maria 1/B, Reggio Emilia",
+    "lat": 44.6983986,
+    "lng": 10.6300707
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "osteria-chilometro-zero": {
+  "nome": "Osteria Chilometro Zero",
+  "catena": false,
+  "luogo": "Via W. A. Mozart 40, Massenzatico (RE)",
+  "sedi": [
+   {
+    "nome": "Via W. A. Mozart 40, Massenzatico (RE)",
+    "lat": 44.7252713,
+    "lng": 10.6768552
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "da-probo": {
+  "nome": "Da Probo",
+  "catena": false,
+  "luogo": "Via Provinciale Nord 13, Bagnolo in Piano",
+  "sedi": [
+   {
+    "nome": "Via Provinciale Nord 13, Bagnolo in Piano",
+    "lat": 44.7790281,
+    "lng": 10.6760125
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "gemmi": {
+  "nome": "Gemmi",
+  "catena": false,
+  "luogo": "Via G. Marconi 2, Cadelbosco di Sotto",
+  "sedi": [
+   {
+    "nome": "Via G. Marconi 2, Cadelbosco di Sotto",
+    "lat": 44.8036555,
+    "lng": 10.6182437
+   }
+  ],
+  "voto": 2,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "Decisamente no",
+  "consiglio": "",
+  "descrizione": "Tremendo.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "canossa": {
+  "nome": "Canossa",
+  "catena": false,
+  "luogo": "Via Roma 37b, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Roma 37b, Reggio Emilia",
+    "lat": 44.7006378,
+    "lng": 10.635273
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "bistrot-canossa": {
+  "nome": "Bistrot Canossa",
+  "catena": false,
+  "luogo": "Piazza Antonio Fontanesi, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Piazza Antonio Fontanesi, Reggio Emilia",
+    "lat": 44.6946765,
+    "lng": 10.6308145
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-spaghetteria": {
+  "nome": "La Spaghetteria",
+  "catena": false,
+  "luogo": "Via Emilia Santo Stefano, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Emilia Santo Stefano, Reggio Emilia",
+    "lat": 44.7005852,
+    "lng": 10.6249725
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Primi e cucina italiana"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "cantina-garibaldi": {
+  "nome": "Cantina Garibaldi",
+  "catena": false,
+  "luogo": "Via G. Di Vittorio 4, Puianello",
+  "sedi": [
+   {
+    "nome": "Via G. Di Vittorio 4, Puianello",
+    "lat": 44.6273004,
+    "lng": 10.5674884
+   }
+  ],
+  "voto": 5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "No",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "osteria-in-scandiano": {
+  "nome": "Osteria in Scandiano",
+  "catena": false,
+  "luogo": "Via Palazzina 40, Scandiano",
+  "sedi": [
+   {
+    "nome": "Via Palazzina 40, Scandiano",
+    "lat": 44.6046653,
+    "lng": 10.693749
+   }
+  ],
+  "voto": 9.5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale",
+   "Cena speciale"
+  ],
+  "prezzo": 4,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "dispensa-emilia": {
+  "nome": "Dispensa Emilia",
+  "catena": false,
+  "luogo": "I Petali, Piazzale Atleti Azzurri d'Italia 5, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "I Petali, Piazzale Atleti Azzurri d'Italia 5, Reggio Emilia",
+    "lat": 44.7149747,
+    "lng": 10.6508338
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale",
+   "Gnocco e tigelle"
+  ],
+  "prezzo": 3,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "ca-matilde": {
+  "nome": "Ca' Matilde",
+  "catena": false,
+  "luogo": "Via della Polita 14, Quattro Castella",
+  "sedi": [
+   {
+    "nome": "Via della Polita 14, Quattro Castella",
+    "lat": 44.6516492,
+    "lng": 10.5325885
+   }
+  ],
+  "voto": 10,
+  "voti": {},
+  "categorie": [
+   "Cena speciale",
+   "Pesce"
+  ],
+  "prezzo": 5,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Ristorante stellato Michelin: gioca in un'altra categoria.",
+  "target": "",
+  "stellato": true,
+  "stato": "provato"
+ },
+ "polis": {
+  "nome": "Polis",
+  "catena": false,
+  "luogo": "Via Garonna 13 D/E, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Garonna 13 D/E, Reggio Emilia",
+    "lat": 44.7227266,
+    "lng": 10.5595807
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Pesce",
+   "Cucina pugliese"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Cucina pugliese, buona. Prezzi onestissimi per mangiare del pesce.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "mareluna": {
+  "nome": "Mareluna",
+  "catena": false,
+  "luogo": "Via XXV Luglio 28c, Calerno",
+  "sedi": [
+   {
+    "nome": "Via XXV Luglio 28c, Calerno",
+    "lat": 44.7526148,
+    "lng": 10.4735374
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Pesce"
+  ],
+  "prezzo": 4,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Ristorante gestito da persone tamarre che provano a essere eleganti. Buono ma molto costoso.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "l-eco-del-mare": {
+  "nome": "L'Eco del Mare",
+  "catena": false,
+  "luogo": "Via Crocioni 2/C, Albinea",
+  "sedi": [
+   {
+    "nome": "Via Crocioni 2/C, Albinea",
+    "lat": 44.6207086,
+    "lng": 10.6022035
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Pesce",
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 4,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Nulla di speciale.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "villa-seta": {
+  "nome": "Villa Seta",
+  "catena": false,
+  "luogo": "Via Cantone Melli 28, Cadelbosco di Sopra",
+  "sedi": [
+   {
+    "nome": "Via Cantone Melli 28, Cadelbosco di Sopra",
+    "lat": 44.7958334,
+    "lng": 10.637867
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Cena speciale",
+   "Pesce"
+  ],
+  "prezzo": 4,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "Non mi era piaciuto.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "encuentro": {
+  "nome": "Encuentro",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Reggio Emilia – Via S. Martino 3",
+    "lat": 44.6955353,
+    "lng": 10.6357941
+   },
+   {
+    "nome": "Montecchio Emilia – Viale Marconi 30",
+    "lat": 44.699823,
+    "lng": 10.4443618
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Messicano"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Merita il burrito. Da lasciar stare lo smash burger.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-miguelita": {
+  "nome": "La Miguelita",
+  "catena": false,
+  "luogo": "Piazza Cavicchioni 4, Albinea",
+  "sedi": [
+   {
+    "nome": "Piazza Cavicchioni 4, Albinea",
+    "lat": 44.6198594,
+    "lng": 10.6031193
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Messicano"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Si mangia molto bene.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "keko-oriental-taste": {
+  "nome": "Keko | Oriental Taste",
+  "catena": false,
+  "luogo": "Piazza Camillo Prampolini 1/F, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Piazza Camillo Prampolini 1/F, Reggio Emilia",
+    "lat": 44.6975609,
+    "lng": 10.6300722
+   }
+  ],
+  "voto": 8.5,
+  "voti": {},
+  "categorie": [
+   "Sushi"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Il miglior sushi.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "taberu": {
+  "nome": "Taberu",
+  "catena": false,
+  "luogo": "Via Luciano Fornaciari 3a, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Luciano Fornaciari 3a, Reggio Emilia",
+    "lat": 44.6968685,
+    "lng": 10.6314903
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Sushi"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "alpha-sushi": {
+  "nome": "Alpha Sushi",
+  "catena": false,
+  "luogo": "Via Omobono Tenni 132/M, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Omobono Tenni 132/M, Reggio Emilia",
+    "lat": 44.6724812,
+    "lng": 10.6004618
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Sushi"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "shibuya": {
+  "nome": "Shibuya",
+  "catena": false,
+  "luogo": "Via Louis Pasteur 123, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Louis Pasteur 123, Reggio Emilia",
+    "lat": 44.6777511,
+    "lng": 10.6898035
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Sushi"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "amy-sushi": {
+  "nome": "Amy Sushi",
+  "catena": false,
+  "luogo": "Via Fratelli Manfredi 1, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Fratelli Manfredi 1, Reggio Emilia",
+    "lat": 44.7065441,
+    "lng": 10.6259777
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Sushi"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "sushiko": {
+  "nome": "Sushiko",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Via Plauto (Pieve Modolena)",
+    "lat": 44.7144585,
+    "lng": 10.5836573
+   },
+   {
+    "nome": "Hotel Europa – Viale Olimpia",
+    "lat": 44.6940205,
+    "lng": 10.6416482
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Sushi"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "mennui": {
+  "nome": "Mennui",
+  "catena": false,
+  "luogo": "Viale Regina Margherita 18/A, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Viale Regina Margherita 18/A, Reggio Emilia",
+    "lat": 44.706917,
+    "lng": 10.6386193
+   }
+  ],
+  "voto": 8.5,
+  "voti": {},
+  "categorie": [
+   "Poke",
+   "Ramen e asiatico"
+  ],
+  "prezzo": 2,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Il miglior poke.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "loulou-poke": {
+  "nome": "Loulou Poke",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Via Gramsci 1/B",
+    "lat": 44.710451,
+    "lng": 10.6413253
+   },
+   {
+    "nome": "Centro – Via Guido da Castello",
+    "lat": 44.6986334,
+    "lng": 10.6295752
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Poke"
+  ],
+  "prezzo": 2,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "violella": {
+  "nome": "Violella",
+  "catena": false,
+  "luogo": "Via E. Fermi, Fogliano (RE)",
+  "sedi": [
+   {
+    "nome": "Via E. Fermi, Fogliano (RE)",
+    "lat": 44.640622,
+    "lng": 10.653704
+   }
+  ],
+  "voto": 6,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto",
+   "Vegano"
+  ],
+  "prezzo": 3,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "Pizza scarsa.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "liquidisumisura": {
+  "nome": "LiquidisuMisura",
+  "catena": false,
+  "luogo": "Via Martiri di Cervarolo 46, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Martiri di Cervarolo 46, Reggio Emilia",
+    "lat": 44.6765199,
+    "lng": 10.6404995
+   }
+  ],
+  "voto": 9.5,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar",
+   "Rooftop"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "adognimodo": {
+  "nome": "Adognimodo",
+  "catena": false,
+  "luogo": "Via Emilia all'Ospizio 51, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Emilia all'Ospizio, Reggio Emilia",
+    "lat": 44.6922277,
+    "lng": 10.6486514
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "gran-roques": {
+  "nome": "Gran Roques",
+  "catena": false,
+  "luogo": "Via Luigi Settembrini 2/b, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Luigi Settembrini 2/b, Reggio Emilia",
+    "lat": 44.6713682,
+    "lng": 10.6375632
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "palapa": {
+  "nome": "Palapa",
+  "catena": false,
+  "luogo": "Via Omobono Tenni 130/a, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Omobono Tenni 130/a, Reggio Emilia",
+    "lat": 44.67211,
+    "lng": 10.6005692
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "kokonuts": {
+  "nome": "Kokonuts",
+  "catena": false,
+  "luogo": "Piazza Cavicchioni 5/A, Albinea",
+  "sedi": [
+   {
+    "nome": "Piazza Cavicchioni 5/A, Albinea",
+    "lat": 44.6195599,
+    "lng": 10.6031228
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "dimmelotu": {
+  "nome": "Dimmelotu",
+  "catena": false,
+  "luogo": "Piazza Antonio Fontanesi 6/CD, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Piazza Antonio Fontanesi 6/CD, Reggio Emilia",
+    "lat": 44.6941664,
+    "lng": 10.6311307
+   }
+  ],
+  "voto": 6,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar"
+  ],
+  "prezzo": 3,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "deridie-wine-drink": {
+  "nome": "Deridiè Wine & Drink",
+  "catena": false,
+  "luogo": "Piazza Antonio Fontanesi 4B, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Piazza Antonio Fontanesi 4B, Reggio Emilia",
+    "lat": 44.6944583,
+    "lng": 10.6307677
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar"
+  ],
+  "prezzo": 3,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "prestige": {
+  "nome": "Prestige",
+  "catena": false,
+  "luogo": "Via Ernesto Che Guevara 2, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Ernesto Che Guevara 2, Reggio Emilia",
+    "lat": 44.6810708,
+    "lng": 10.6345202
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "amnesia": {
+  "nome": "Amnesia",
+  "catena": false,
+  "luogo": "Via Plauto 1/a, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Plauto 1/a, Reggio Emilia",
+    "lat": 44.7142955,
+    "lng": 10.5836465
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar",
+   "Narghilè"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "bottega-dei-briganti": {
+  "nome": "Bottega dei Briganti",
+  "catena": false,
+  "luogo": "Via Salvador Allende 1/a, Orologia (Quattro Castella)",
+  "sedi": [
+   {
+    "nome": "Via Salvador Allende 1/a, Orologia (Quattro Castella)",
+    "lat": 44.635814,
+    "lng": 10.550307
+   }
+  ],
+  "voto": 8.5,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar",
+   "Pub"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Voto come locale per bere la sera; gli hamburger sono ancora da provare.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "bottega-dei-briganti-hamburger": {
+  "nome": "Bottega dei Briganti",
+  "catena": false,
+  "luogo": "Via Salvador Allende 1/a, Orologia (Quattro Castella)",
+  "sedi": [
+   {
+    "nome": "Via Salvador Allende 1/a, Orologia",
+    "lat": 44.635814,
+    "lng": 10.550307
+   }
+  ],
+  "voto": null,
+  "voti": {},
+  "categorie": [
+   "Hamburger"
+  ],
+  "prezzo": 3,
+  "tornerei": "",
+  "consiglio": "",
+  "descrizione": "Provare gli hamburger.",
+  "target": "",
+  "stellato": false,
+  "stato": "da_provare"
+ },
+ "lago-di-gruma": {
+  "nome": "Lago di Gruma",
+  "catena": false,
+  "luogo": "Vicolo Lago 7, Campegine",
+  "sedi": [
+   {
+    "nome": "Vicolo Lago 7, Campegine",
+    "lat": 44.767807,
+    "lng": 10.5018777
+   }
+  ],
+  "voto": 8.5,
+  "voti": {},
+  "categorie": [
+   "Pesce",
+   "Cena speciale"
+  ],
+  "prezzo": 4,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Sala e servizio non sono il suo punto forte, ma nel piatto non delude: qui si viene per mangiare, e si mangia davvero bene.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "prater": {
+  "nome": "Prater",
+  "catena": false,
+  "luogo": "Via Roma 39, Sant'Ilario d'Enza",
+  "sedi": [
+   {
+    "nome": "Via Roma 39, Sant'Ilario d'Enza",
+    "lat": 44.7615017,
+    "lng": 10.4500764
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Pesce",
+   "Cena speciale"
+  ],
+  "prezzo": 5,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Indirizzo sicuro per una cena di pesce: piatti curati e molto buoni dall'inizio alla fine.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "da-poli-alla-stazione": {
+  "nome": "Da Poli alla Stazione",
+  "catena": false,
+  "luogo": "Viale Repubblica 10, Castelnovo di Sotto",
+  "sedi": [
+   {
+    "nome": "Viale Repubblica 10, Castelnovo di Sotto",
+    "lat": 44.8122723,
+    "lng": 10.5658805
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Pesce"
+  ],
+  "prezzo": 4,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "arnaldo-clinica-gastronomica": {
+  "nome": "Arnaldo – Clinica Gastronomica",
+  "catena": false,
+  "luogo": "Piazza XXIV Maggio 3, Rubiera",
+  "sedi": [
+   {
+    "nome": "Piazza XXIV Maggio 3, Rubiera",
+    "lat": 44.6530188,
+    "lng": 10.781922
+   }
+  ],
+  "voto": 9.5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale",
+   "Cena speciale"
+  ],
+  "prezzo": 5,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Un pezzo di storia della cucina emiliana: è stato tra i primi ristoranti in Italia a ottenere la stella Michelin, poi persa. Il carrello dei bolliti è da applausi ed è il simbolo di una tavola che racconta il territorio.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "al-vedel": {
+  "nome": "Al Vèdel",
+  "catena": false,
+  "luogo": "Località Vedole 68, Colorno (PR)",
+  "sedi": [
+   {
+    "nome": "Località Vedole 68, Colorno (PR)",
+    "lat": 44.9222646,
+    "lng": 10.3592219
+   }
+  ],
+  "voto": 9.5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale",
+   "Cena speciale"
+  ],
+  "prezzo": 5,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Un posto spettacolare: la cantina dei culatelli vale da sola la visita e va vista assolutamente. In tavola, cucina di livello altissimo.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "portichetto": {
+  "nome": "Portichetto",
+  "catena": false,
+  "luogo": "Via P. Nenni 26, Caprara (Campegine)",
+  "sedi": [
+   {
+    "nome": "Via P. Nenni 26, Caprara (Campegine)",
+    "lat": 44.7808929,
+    "lng": 10.5050181
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Pesce"
+  ],
+  "prezzo": 4,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "bacca-bianca": {
+  "nome": "Osteria Baccabianca",
+  "catena": false,
+  "luogo": "Via Giorgio Amendola 103, Campegine",
+  "sedi": [
+   {
+    "nome": "Via Giorgio Amendola 103, Campegine",
+    "lat": 44.7949967,
+    "lng": 10.5447892
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Pesce",
+   "Cucina tradizionale",
+   "Cena speciale"
+  ],
+  "prezzo": 4,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Doppia anima, mare e tradizione, con materie prime sempre fresche. Servizio impeccabile e un rapporto qualità-prezzo difficile da battere.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "patrizia": {
+  "nome": "Patrizia",
+  "catena": false,
+  "luogo": "Via della Torre 29, Modena",
+  "sedi": [
+   {
+    "nome": "Via della Torre 29, Modena",
+    "lat": 44.6471006,
+    "lng": 10.9266635
+   }
+  ],
+  "voto": 10,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale",
+   "Cena speciale"
+  ],
+  "prezzo": 5,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Il locale giusto quando c'è da festeggiare qualcosa di importante. Cucina fuori dagli schemi, di livello da stellato, con lo spettacolo dello chef che cucina davanti a te al bancone.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "patty": {
+  "nome": "Patty",
+  "catena": false,
+  "luogo": "Corso Canalchiaro 61, Modena",
+  "sedi": [
+   {
+    "nome": "Corso Canalchiaro 61, Modena",
+    "lat": 44.6454415,
+    "lng": 10.923743
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Hamburger"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ }
+}

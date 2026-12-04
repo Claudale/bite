@@ -36,6 +36,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--y);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.darktiles{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.3)}
 </style>
 </head>
 <body>
@@ -2627,7 +2628,7 @@ const pinCol=p=>p.voto==null?'#0d0d0d':p.voto>=8.5?'#FFD60A':p.voto>=7?'#fafafa'
 function drawMap(){
   if(!window.L){$('#pickhint').style.display='block';$('#pickhint').textContent='La mappa si sta caricando…';setTimeout(()=>{if(window.L){$('#pickhint').style.display=S.pick?'block':'none';$('#pickhint').textContent='Tocca la mappa per scegliere dove sei';drawMap()}},1200);return}
   if(!LM){LM=L.map('map',{zoomControl:false}).setView([S.pos.lat,S.pos.lng],11);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'}).addTo(LM);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'darktiles',attribution:'© OpenStreetMap'}).addTo(LM);
     L.control.zoom({position:'topright'}).addTo(LM);
     LM.on('click',e=>{if(!S.pick)return;S.pick=false;$('#pickhint').style.display='none';setPos({n:'punto sulla mappa',lat:e.latlng.lat,lng:e.latlng.lng})});
     layer=L.layerGroup().addTo(LM);meL=L.layerGroup().addTo(LM)}
