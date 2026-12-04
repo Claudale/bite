@@ -1,0 +1,2711 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bite</title>
+<meta name="theme-color" content="#FFD60A">
+<meta name="description" content="I locali che ho provato, votati su 10.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bite">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Bite">
+<meta property="og:description" content="I miei locali, votati su 10. Aggiungila alla schermata Home.">
+<meta property="og:image" content="https://claudale.github.io/bite/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sicuro, notturno, da marchio – il "morso" giallo su nero.
+   IDEA: un'insegna da street-food: nero lucido e giallo segnaletico, sempre specchiati (giallo su nero / nero su giallo).
+   PICTURE: copertine a blocchi pieni alternati per categoria, stelle gialle, slot machine "BITE" a tutta larghezza.
+   COLOUR: nero #0d0d0d, giallo #FFD60A, bianco per il testo, rosso solo per i "no".
+   TYPE: Archivo Black per marchio, titoli e numeri; Inter per il resto. LAYOUT: colonna da telefono, sezioni a scorrimento orizzontale, nav in basso. */
+:root{color-scheme:dark;--bg:#0d0d0d;--card:#181818;--card2:#222;--ink:#fafafa;--muted:#a3a3a3;--line:#2b2b2b;--y:#FFD60A;--k:#0d0d0d;--off:#3a3a3a;--red:#ff5a4e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.num,.brand{font-family:"Archivo Black",Inter,sans-serif;font-weight:400;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:600;background:var(--y);color:var(--k);padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;display:flex;align-items:center;gap:12px}
+.top img{width:40px;height:40px;border-radius:10px;background:var(--k);padding:3px}
+.top h1{margin:0;font-size:30px;line-height:1}
+.top .sub{font-size:13px;font-weight:600;opacity:.75}
+.note{font-size:13px;color:var(--muted);padding:8px 16px 0}
+main{max-width:760px;margin:0 auto;padding:0 0 calc(96px + env(safe-area-inset-bottom))}
+.view{display:none}.view.on{display:block}
+</style>
+<header class="top"><img src="icon.png" alt=""><div><h1>Bite</h1><div class="sub" id="sub">I posti dove ho mangiato</div></div></header>
+<div class="note" id="mode"></div>
+<main>
+
+<section class="view on" id="v-esplora">
+<style>
+.bar{padding:12px 16px 4px;display:grid;gap:10px}
+.search{display:flex;gap:8px}
+.search input{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.posbtn{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;border-radius:14px;border:0;background:var(--y);color:var(--k);font-weight:700;font-size:14px;white-space:nowrap}
+.posbtn svg{width:18px;height:18px;flex:none}
+.lbl{font-size:13px;color:var(--muted);font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;white-space:nowrap}
+.chip.on{background:var(--y);color:var(--k);border-color:var(--y)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.range{display:flex;align-items:center;gap:10px;flex:1;min-width:220px}
+.range input{flex:1;accent-color:var(--y)}
+.tog{display:flex;align-items:center;gap:8px;font-size:14px}
+.tog input{width:20px;height:20px;accent-color:var(--y)}
+select.sel{height:38px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:14px}
+.seg{display:flex;background:var(--card);border-radius:999px;padding:3px;border:1px solid var(--line)}
+.seg button{border:0;background:none;height:32px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--y);color:var(--k)}
+.count{padding:6px 16px;color:var(--muted);font-size:14px}
+.filters{display:none;gap:10px}.filters.on{display:grid}
+</style>
+<div class="bar">
+  <div class="search">
+    <input id="q" type="search" placeholder="Cerca un locale o un piatto…" aria-label="Cerca">
+    <button class="posbtn" id="posBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="posName">Cadelbosco</span></button>
+  </div>
+  <div class="lbl">Cosa ti va?</div>
+  <div class="chips" id="cats"></div>
+  <div class="row"><div class="seg" id="viewSeg"><button data-v="cat" class="on">Per categoria</button><button data-v="list">Lista</button></div><button class="chip" id="moreBtn">Filtri</button></div>
+  <div class="filters" id="filters">
+    <div class="chips" id="prices"></div>
+    <div class="row"><div class="range"><span class="lbl">Raggio</span><input type="range" id="rad" min="1" max="60" step="1" value="20"><b id="radV" class="num">20 km</b></div><label class="tog"><input type="checkbox" id="onlyR"> Solo nel raggio</label></div>
+    <div class="row"><select class="sel" id="sort" aria-label="Ordina"><option value="voto">Ordina per voto</option><option value="dist">Più vicini</option><option value="nome">A–Z</option><option value="prezzo">Più economici</option></select><label class="tog"><input type="checkbox" id="hideNo" checked> Nascondi i bocciati</label></div>
+  </div>
+</div>
+<div class="count" id="count"></div>
+<div id="list"></div>
+</section>
+
+<style>
+.list{display:grid;gap:12px;padding:6px 16px 16px}
+.card{display:grid;grid-template-columns:96px minmax(0,1fr);background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);text-align:left;padding:0;width:100%}
+.cover{position:relative;display:grid;place-items:center;min-height:112px}
+.cover svg{width:44px;height:44px}
+.badge{position:absolute;left:6px;bottom:6px;font:700 10px Inter,sans-serif;background:var(--k);color:var(--y);padding:3px 7px;border-radius:999px}
+.cbody{padding:12px 14px;display:grid;gap:5px;align-content:start}
+.cname{font-weight:700;font-size:17px;line-height:1.2}
+.cmeta{font-size:13px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap}
+.vrow{display:flex;align-items:center;gap:8px}
+.vnum{font:400 19px "Archivo Black",sans-serif;color:var(--y)}
+.stars{display:inline-flex;gap:1px;font-size:14px;line-height:1}
+.st{color:var(--off)}.st.f{color:var(--y)}
+.st.h{background:linear-gradient(90deg,var(--y) 50%,var(--off) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--card2);white-space:nowrap}
+.t-as{background:var(--y);color:var(--k)}.t-si{background:#fafafa;color:var(--k)}.t-fo{background:#555;color:#fff}.t-no{background:var(--red);color:#fff}.t-dn{background:#7a1d18;color:#fff}.t-wait{border:1px dashed var(--y);background:none;color:var(--y)}
+.grp{padding:14px 0 4px}
+.ghead{display:flex;align-items:center;justify-content:space-between;padding:0 16px 10px}
+.ghead h2{margin:0;font-size:22px;display:flex;align-items:center;gap:10px}
+.ghead h2 i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;font-style:normal}
+.ghead h2 i svg{width:22px;height:22px}
+.ghead button{border:0;background:none;color:var(--y);font-weight:700;font-size:14px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.mini{flex:none;width:168px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0}
+.mini .cover{min-height:96px}
+.mini .cbody{padding:10px 12px}
+.mini .cname{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .stars{font-size:10px}
+.empty{padding:40px 24px;text-align:center;color:var(--muted)}
+</style>
+
+<section class="view" id="v-mappa">
+<style>
+.mapwrap{position:relative;height:calc(100vh - 190px);min-height:420px;margin:12px 16px;border-radius:20px;overflow:hidden;border:2px solid var(--y);background:#1a1a1a}
+#map{position:absolute;inset:0}
+.legend{position:absolute;left:10px;bottom:10px;z-index:500;background:var(--k);border-radius:12px;padding:8px 10px;font-size:12px;display:grid;gap:3px;border:1px solid var(--line)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid #000}
+.pickhint{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:var(--y);color:var(--k);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:500;white-space:nowrap}
+.mebtn{position:absolute;right:10px;bottom:10px;z-index:500;height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--y);color:var(--k);font-weight:800}
+.leaflet-tooltip{font:600 13px Inter,sans-serif}
+</style>
+<div class="mapwrap"><div id="map"></div><div class="pickhint" id="pickhint">Tocca la mappa per scegliere dove sei</div><button class="mebtn" id="meBtn">Centra su di me</button>
+<div class="legend"><span><i style="background:#FFD60A"></i>8,5–10</span><span><i style="background:#fafafa"></i>7–8</span><span><i style="background:#8a8a8a"></i>6–6,5</span><span><i style="background:#ff5a4e"></i>sotto 6</span><span><i style="background:#0d0d0d;border-color:#FFD60A"></i>senza voto</span></div></div>
+<div class="count">La mappa usa gli stessi filtri di Esplora.</div>
+</section>
+
+<section class="view" id="v-decidi">
+<style>
+.pickwrap{padding:14px 16px 0;display:grid;gap:10px}
+.pickwrap h2{margin:0;font-size:24px}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button:not(.chip){width:44px;height:44px;border-radius:12px;border:0;background:var(--y);color:var(--k);font:400 22px "Archivo Black"}
+.stepper b{font:400 28px "Archivo Black";min-width:36px;text-align:center}
+.cand{display:flex;flex-wrap:wrap;gap:6px}
+.cand .chip{height:34px}
+.cand .chip .x{margin-left:6px;opacity:.6}
+.picker{max-height:260px;overflow:auto;display:grid;gap:6px;border:1px solid var(--line);border-radius:14px;padding:8px;background:var(--card)}
+.picker label{display:flex;align-items:center;gap:10px;padding:6px 4px;font-size:15px}
+.picker input{width:20px;height:20px;accent-color:var(--y)}
+/* the machine */
+.machine{margin:18px 16px 0;border-radius:28px;background:var(--y);color:var(--k);padding:16px 16px 20px;position:relative;box-shadow:inset 0 -10px 0 rgba(0,0,0,.18)}
+.marquee{background:var(--k);border-radius:18px;padding:8px 10px;display:grid;gap:6px;place-items:center;position:relative}
+.marquee .brand{color:var(--y);font-size:44px;line-height:1;letter-spacing:.04em}
+.bulbs{display:flex;justify-content:space-between;width:100%;padding:0 4px;pointer-events:none}
+.bulbs span{width:8px;height:8px;border-radius:50%;background:#5a4a00;align-self:center}
+.machine.spin .bulbs span{animation:blink .35s steps(2) infinite}
+.machine.spin .bulbs span:nth-child(even){animation-delay:.17s}
+@keyframes blink{50%{background:#fff;box-shadow:0 0 8px #fff}}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 10px;background:var(--k);padding:8px;border-radius:16px}
+.reel{height:92px;background:#fff;border-radius:10px;overflow:hidden;position:relative;box-shadow:inset 0 10px 12px rgba(0,0,0,.3),inset 0 -10px 12px rgba(0,0,0,.3)}
+.reel ul{list-style:none;margin:0;padding:0;will-change:transform}
+.reel li{height:92px;display:grid;place-items:center;color:var(--k)}
+.reel li svg{width:52px;height:52px}
+.screen{background:var(--k);color:var(--y);border-radius:12px;min-height:64px;display:grid;place-items:center;text-align:center;padding:8px 12px;font:400 20px/1.15 "Archivo Black",sans-serif}
+.lever{position:absolute;right:-6px;top:110px;width:16px;height:120px;transform-origin:50% 100%}
+.lever::before{content:"";position:absolute;left:5px;top:18px;width:6px;height:100px;background:#111;border-radius:3px}
+.lever::after{content:"";position:absolute;left:-6px;top:0;width:28px;height:28px;border-radius:50%;background:#ff5a4e;border:3px solid #111}
+.machine.pull .lever{animation:pull .6s ease-in-out}
+@keyframes pull{40%{transform:scaleY(-.6)}}
+.go{margin-top:14px;width:100%;height:58px;border:0;border-radius:16px;background:var(--k);color:var(--y);font:400 22px "Archivo Black",sans-serif;letter-spacing:.04em}
+.go:disabled{opacity:.6}
+.won{padding:14px 16px}
+</style>
+<div class="pickwrap">
+  <h2>Decidi tu</h2>
+  <div class="seg" id="slotMode" style="justify-self:start"><button data-m="rand" class="on">Pesca per me</button><button data-m="mine">Scelgo io</button></div>
+  <div id="randBox"><div class="lbl">Quanti locali metto nella slot? (dai filtri di Esplora)</div><div class="stepper"><button id="nMinus" aria-label="Meno">−</button><b id="nVal">5</b><button id="nPlus" aria-label="Più">+</button><button class="chip" id="reroll">Ripesca</button></div></div>
+  <div id="mineBox" style="display:none"><div class="lbl">Spunta i locali tra cui scegliere</div><input id="pq" type="search" placeholder="Cerca…" style="height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;width:100%;margin:6px 0"><div class="picker" id="picker"></div></div>
+  <div class="lbl" id="candLbl">In gara</div>
+  <div class="cand" id="cand"></div>
+</div>
+<div class="machine" id="machine">
+  <div class="marquee"><div class="bulbs"></div><div class="brand">BITE</div><div class="bulbs"></div></div>
+  <div class="reels"><div class="reel"><ul id="r0"></ul></div><div class="reel"><ul id="r1"></ul></div><div class="reel"><ul id="r2"></ul></div></div>
+  <div class="screen" id="screen">Tira la leva!</div>
+  <button class="go" id="spin">GIRA</button>
+  <div class="lever" aria-hidden="true"></div>
+</div>
+<div class="won" id="won"></div>
+</section>
+
+<section class="view" id="v-top">
+<style>
+.sec{padding:16px 16px 4px}
+.sec h2{font-size:22px;margin:0 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.kpi:first-child{background:var(--y);color:var(--k);border-color:var(--y)}
+.kpi b{display:block;font:400 clamp(22px,6vw,30px) "Archivo Black",sans-serif}
+.kpi span{font-size:13px;opacity:.8}
+.rank{display:grid;gap:6px}
+.ri{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;width:100%}
+.ri .p{font:400 16px "Archivo Black";color:var(--muted)}
+.ri:first-child .p{color:var(--y)}
+.ri .n{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars{display:grid;gap:6px}
+.br{display:grid;grid-template-columns:60px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:13px}
+.br div{height:14px;border-radius:7px;background:var(--y)}
+.br b{text-align:right}
+</style>
+<div id="top"></div>
+</section>
+
+<section class="view" id="v-prova">
+<div class="sec"><h2>Da provare</h2></div>
+<div id="todo"></div>
+</section>
+</main>
+
+<style>
+nav.nav{position:fixed;left:0;right:0;bottom:0;z-index:700;background:var(--k);border-top:2px solid var(--y);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav.nav button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 0;font-size:11px;font-weight:600;color:var(--muted);min-height:52px}
+nav.nav button svg{width:24px;height:24px}
+nav.nav button.on{color:var(--y)}
+.sheet{position:fixed;inset:0;z-index:900;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(0,0,0,.7)}
+.sheet .pan{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;border-top:3px solid var(--y);padding-bottom:calc(24px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;animation:up .28s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--k);color:var(--y);font-size:20px;z-index:2}
+.hero{position:relative;height:190px;display:grid;place-items:center}
+.hero svg{width:84px;height:84px}
+.dbody{padding:16px;display:grid;gap:12px}
+.dbody h2{margin:0;font-size:30px;line-height:1.05}
+.big{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.big .vnum{font-size:42px}.big .stars{font-size:20px}
+.desc{font-size:17px;line-height:1.5;margin:0}
+.sedi{display:grid;gap:8px}
+.sede{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
+.sede a{color:var(--y);font-weight:700;white-space:nowrap;text-decoration:none}
+.btn{height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;padding:0 16px}
+.btn.pri{background:var(--y);color:var(--k);border-color:var(--y)}
+.subv{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+.towns{display:grid;gap:6px}
+.towns button{text-align:left;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-weight:600}
+.err{color:var(--y);font-size:14px}
+</style>
+<nav class="nav" id="nav">
+  <button data-t="esplora" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Esplora</button>
+  <button data-t="mappa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Mappa</button>
+  <button data-t="decidi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 4v16"/></svg>Slot</button>
+  <button data-t="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Classifiche</button>
+  <button data-t="prova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Da provare</button>
+</nav>
+<div class="sheet" id="sheet"><div class="bg" id="sheetBg"></div><div class="pan" id="pan"></div></div>
+
+<script type="application/json" id="seed">{
+ "los-locos": {
+  "nome": "Los Locos",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Cadelbosco di Sopra",
+    "lat": 44.7633042,
+    "lng": 10.5979172
+   },
+   {
+    "nome": "Reggio Emilia – Via Spaggiari",
+    "lat": 44.6767587,
+    "lng": 10.6408874
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 2,
+  "tornerei": "Forse",
+  "consiglio": "Da asporto",
+  "descrizione": "Pizza normale, ma il pomodoro è un po' acido. A domicilio arriva con grande ritardo.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "il-mulino": {
+  "nome": "Il Mulino",
+  "catena": false,
+  "luogo": "Via Don Pellegrino d'Oglio 2/D, Cadelbosco di Sopra",
+  "sedi": [
+   {
+    "nome": "Via Don Pellegrino d'Oglio 2/D, Cadelbosco di Sopra",
+    "lat": 44.7625431,
+    "lng": 10.5960238
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Pizza da asporto"
+  ],
+  "prezzo": 2,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "Pizza normale, prezzi un po' più alti della concorrenza.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-calabrisella": {
+  "nome": "La Calabrisella",
+  "catena": false,
+  "luogo": "Via C. Colombo 81, Cadelbosco di Sopra",
+  "sedi": [
+   {
+    "nome": "Via C. Colombo 81, Cadelbosco di Sopra",
+    "lat": 44.7733536,
+    "lng": 10.6047363
+   }
+  ],
+  "voto": 4,
+  "voti": {},
+  "categorie": [
+   "Pizza da asporto"
+  ],
+  "prezzo": 2,
+  "tornerei": "No",
+  "consiglio": "",
+  "descrizione": "Pizza pesante. A domicilio arriva con grandissimo ritardo.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-perla": {
+  "nome": "La Perla",
+  "catena": false,
+  "luogo": "Via Mons. Saccani 6, Cadelbosco di Sopra",
+  "sedi": [
+   {
+    "nome": "Via Mons. Saccani 6, Cadelbosco di Sopra",
+    "lat": 44.7629056,
+    "lng": 10.5985977
+   }
+  ],
+  "voto": 6.5,
+  "voti": {
+   "Pizza": 6,
+   "Pesce": 7
+  },
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto",
+   "Pesce",
+   "Pranzo di lavoro"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Ristorante completo, c'è di tutto. Pizza discreta, pesce meglio. Aperto anche a pranzo con menu pausa pranzo.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-piola": {
+  "nome": "La Piola",
+  "catena": false,
+  "luogo": "Via Mario Calderini 5/b, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Mario Calderini 5/b, Reggio Emilia",
+    "lat": 44.6975163,
+    "lng": 10.6329415
+   }
+  ],
+  "voto": 10,
+  "voti": {},
+  "categorie": [
+   "Pizza da asporto",
+   "Pizza al tegamino"
+  ],
+  "prezzo": 2,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Pizza al tegamino spettacolare.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "oro-nero": {
+  "nome": "Oro Nero",
+  "catena": false,
+  "luogo": "Via dei Gonzaga 211, Sesso (RE)",
+  "sedi": [
+   {
+    "nome": "Via dei Gonzaga 211, Sesso (RE)",
+    "lat": 44.7471398,
+    "lng": 10.6047908
+   }
+  ],
+  "voto": 1,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 3,
+  "tornerei": "Decisamente no",
+  "consiglio": "",
+  "descrizione": "Più che pizze fanno lavatrici.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "saloon": {
+  "nome": "Saloon",
+  "catena": false,
+  "luogo": "Via S. Biagio 9, Castelnovo di Sotto",
+  "sedi": [
+   {
+    "nome": "Via S. Biagio 9, Castelnovo di Sotto",
+    "lat": 44.8068428,
+    "lng": 10.5662346
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto",
+   "Pizza al tegamino"
+  ],
+  "prezzo": 2,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Ottima pizza al tegamino.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "piccola-piedigrotta": {
+  "nome": "Piccola Piedigrotta",
+  "catena": false,
+  "luogo": "Piazza XXV Aprile 1, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Piazza XXV Aprile 1, Reggio Emilia",
+    "lat": 44.7011223,
+    "lng": 10.6282855
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Ottima pizza, ma la posizione è scomoda.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "piedigrotta": {
+  "nome": "Piedigrotta",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Piedigrotta 2 – Via Emilia all'Ospizio 50",
+    "lat": 44.6929551,
+    "lng": 10.6477807
+   },
+   {
+    "nome": "Piedigrotta 3 – Via Emilia all'Ospizio 65c",
+    "lat": 44.6911252,
+    "lng": 10.6514528
+   }
+  ],
+  "voto": 7.5,
+  "voti": {
+   "Pizza": 8,
+   "Pesce": 7
+  },
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto",
+   "Pesce"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Ottima pizza. Fanno anche pesce.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "l-angolo-di-napoli": {
+  "nome": "L'Angolo di Napoli",
+  "catena": false,
+  "luogo": "Viale Umberto I 65, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Viale Umberto I 65, Reggio Emilia",
+    "lat": 44.6844389,
+    "lng": 10.6231012
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Ottima pizza.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "pirru": {
+  "nome": "Pirru",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Reggio Emilia – Via Guido da Castello",
+    "lat": 44.6963348,
+    "lng": 10.6280892
+   },
+   {
+    "nome": "Scandiano – Via Vallisneri",
+    "lat": 44.5996867,
+    "lng": 10.6885235
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Ottima pizza.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "pizzium": {
+  "nome": "Pizzium",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Reggio Emilia – Corso Garibaldi 24",
+    "lat": 44.6966226,
+    "lng": 10.6271924
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Ottima pizza.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "trattoria-del-buontempone": {
+  "nome": "Trattoria del Buontempone",
+  "catena": false,
+  "luogo": "Viale Regina Margherita 53, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Viale Regina Margherita 53, Reggio Emilia",
+    "lat": 44.709902,
+    "lng": 10.6409654
+   }
+  ],
+  "voto": 8.0,
+  "voti": {
+   "Pizza": 7.5,
+   "Pesce": 8.5
+  },
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto",
+   "Pesce"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Pizza nulla di speciale. Il miglior pesce tra le pizzerie.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "dicocibo": {
+  "nome": "Dicocibo",
+  "catena": false,
+  "luogo": "Via A. Einstein 11D/E, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via A. Einstein 11D/E, Reggio Emilia",
+    "lat": 44.6829777,
+    "lng": 10.6571285
+   }
+  ],
+  "voto": 10,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Personalmente la migliore pizzeria di Reggio. Appetizer \"fritti\" incredibili.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "pizzikotto": {
+  "nome": "Pizzikotto",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Reggio Emilia – Via Edison 8",
+    "lat": 44.6842423,
+    "lng": 10.6739986
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 2,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-valanza": {
+  "nome": "La Valanza",
+  "catena": false,
+  "luogo": "Via della Repubblica 49/B, Cavriago",
+  "sedi": [
+   {
+    "nome": "Via della Repubblica 49/B, Cavriago",
+    "lat": 44.6929603,
+    "lng": 10.5344768
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Pizza da asporto"
+  ],
+  "prezzo": 2,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-tarantella": {
+  "nome": "La Tarantella",
+  "catena": false,
+  "luogo": "Via Andrea Rivasi 78, Cavriago",
+  "sedi": [
+   {
+    "nome": "Via Andrea Rivasi 78, Cavriago",
+    "lat": 44.6970163,
+    "lng": 10.5211957
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Pizza da asporto"
+  ],
+  "prezzo": 2,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "canasta": {
+  "nome": "Canasta",
+  "catena": false,
+  "luogo": "Via Lazare Nicolas Carnot 8, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Lazare Nicolas Carnot 8, Reggio Emilia",
+    "lat": 44.7324361,
+    "lng": 10.6238061
+   }
+  ],
+  "voto": 7.0,
+  "voti": {
+   "Pizza": 7,
+   "Pesce": 7
+  },
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto",
+   "Pesce"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "tentazioni": {
+  "nome": "Tentazioni",
+  "catena": false,
+  "luogo": "Via Meuccio Ruini 2, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Meuccio Ruini 2, Reggio Emilia",
+    "lat": 44.7170015,
+    "lng": 10.6437141
+   }
+  ],
+  "voto": 7.0,
+  "voti": {
+   "Pizza": 6.5,
+   "Pesce": 7
+  },
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto",
+   "Pesce"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "welly-smash-burger": {
+  "nome": "Welly | Smash Burger",
+  "catena": false,
+  "luogo": "Corso Giuseppe Garibaldi 32, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Corso Giuseppe Garibaldi 32, Reggio Emilia",
+    "lat": 44.697656,
+    "lng": 10.6268404
+   }
+  ],
+  "voto": 10,
+  "voti": {},
+  "categorie": [
+   "Hamburger"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Panino incredibile, il miglior hamburger. Da provare lo Shy BBQ e la salsa Welly con i tenders di pollo.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "bandito-burrito-pub": {
+  "nome": "Bandito Burrito Pub",
+  "catena": false,
+  "luogo": "Via Lombardia 1, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Lombardia 1, Reggio Emilia",
+    "lat": 44.7120965,
+    "lng": 10.636771
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Pub",
+   "Hamburger"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "dag-a-dre": {
+  "nome": "Dag a Drè",
+  "catena": false,
+  "luogo": "Via Aspromonte 28, Cavriago",
+  "sedi": [
+   {
+    "nome": "Via Aspromonte 28, Cavriago",
+    "lat": 44.6925576,
+    "lng": 10.527738
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Hamburger"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "aloisius": {
+  "nome": "Aloisius",
+  "catena": false,
+  "luogo": "Via Mafalda di Savoia Assia 4, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Mafalda di Savoia Assia 4, Reggio Emilia",
+    "lat": 44.7164798,
+    "lng": 10.6216536
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Pub"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "lord-byron-pub": {
+  "nome": "Lord Byron Pub",
+  "catena": false,
+  "luogo": "Via della Repubblica 19, Cavriago",
+  "sedi": [
+   {
+    "nome": "Via della Repubblica 19, Cavriago",
+    "lat": 44.6944545,
+    "lng": 10.5294605
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Pub"
+  ],
+  "prezzo": 3,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "Prezzi troppo alti per quello che si mangia e si beve.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "sherlock-holmes-pub": {
+  "nome": "Sherlock Holmes Pub",
+  "catena": false,
+  "luogo": "Via Louis Pasteur 13/G, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Louis Pasteur 13/G, Reggio Emilia",
+    "lat": 44.683275,
+    "lng": 10.67524
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Pub"
+  ],
+  "prezzo": 3,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "Prezzi troppo alti per quello che si mangia e si beve.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "birreria-oktoberfest": {
+  "nome": "Birreria Oktoberfest",
+  "catena": false,
+  "luogo": "Via Ildebrando Pizzetti 2/D, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Ildebrando Pizzetti 2/D, Reggio Emilia",
+    "lat": 44.7036801,
+    "lng": 10.6067315
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Pub"
+  ],
+  "prezzo": 3,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "Prezzi troppo alti per quello che si mangia e si beve.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "cirenaica-osteriapub": {
+  "nome": "Cirenaica OsteriaPub",
+  "catena": false,
+  "luogo": "Via W. A. Mozart 41, Reggio Emilia (Massenzatico)",
+  "sedi": [
+   {
+    "nome": "Via W. A. Mozart 41, Reggio Emilia (Massenzatico)",
+    "lat": 44.714701,
+    "lng": 10.672967
+   }
+  ],
+  "voto": 5.5,
+  "voti": {},
+  "categorie": [
+   "Pub"
+  ],
+  "prezzo": 3,
+  "tornerei": "No",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "nerocarbone": {
+  "nome": "Nerocarbone",
+  "catena": false,
+  "luogo": "Via XXV Luglio 26, Calerno (Sant'Ilario d'Enza)",
+  "sedi": [
+   {
+    "nome": "Via XXV Luglio 26, Calerno (Sant'Ilario d'Enza)",
+    "lat": 44.7529028,
+    "lng": 10.4736778
+   }
+  ],
+  "voto": 9.5,
+  "voti": {},
+  "categorie": [
+   "Carne"
+  ],
+  "prezzo": 4,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Buona scelta di tagli di carne. Da provare assolutamente la picanha cruda affumicata al carbone nero con sale al carbone.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "steakbeerhouse": {
+  "nome": "Steakbeerhouse",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Bosco (Scandiano) – Via Jmre Nagy 2",
+    "lat": 44.6238178,
+    "lng": 10.6694235
+   },
+   {
+    "nome": "Montecchio Emilia – Via Einstein 6",
+    "lat": 44.697036,
+    "lng": 10.4691339
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Carne",
+   "Pub",
+   "Hamburger"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Buono ma nulla di eccezionale. Fanno anche smash burger.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "fornaciari": {
+  "nome": "Fornaciari",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Trattoria del Macellaio – Via Amendola 1",
+    "lat": 44.6884376,
+    "lng": 10.6591576
+   },
+   {
+    "nome": "Osteria del Macellaio – Via A. Frank 100",
+    "lat": 44.6306648,
+    "lng": 10.6877851
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Carne"
+  ],
+  "prezzo": 4,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Carne spettacolare.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "chacarero": {
+  "nome": "Chacarero",
+  "catena": false,
+  "luogo": "Via dell'Aeronautica 24, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via dell'Aeronautica 24, Reggio Emilia",
+    "lat": 44.7026093,
+    "lng": 10.6607611
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Carne",
+   "Argentino"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Provato tanto tempo fa. Il mojito più buono della mia vita.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-rotonda-dei-golosi": {
+  "nome": "La Rotonda dei Golosi",
+  "catena": false,
+  "luogo": "Via Lenin 2, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Lenin 2, Reggio Emilia",
+    "lat": 44.7083081,
+    "lng": 10.6846295
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Carne"
+  ],
+  "prezzo": 4,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "mcdonald-s": {
+  "nome": "McDonald's",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Via Copernico (Tien An Men)",
+    "lat": 44.7113123,
+    "lng": 10.6173306
+   },
+   {
+    "nome": "Via Emilia all'Ospizio 45",
+    "lat": 44.6928542,
+    "lng": 10.6465529
+   },
+   {
+    "nome": "Via Ricardo (Baragalla)",
+    "lat": 44.6666131,
+    "lng": 10.5979868
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Fast food",
+   "Hamburger"
+  ],
+  "prezzo": 1,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "burger-king": {
+  "nome": "Burger King",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Viale Città di Cutro",
+    "lat": 44.7221129,
+    "lng": 10.6222498
+   }
+  ],
+  "voto": 6,
+  "voti": {},
+  "categorie": [
+   "Fast food",
+   "Hamburger"
+  ],
+  "prezzo": 1,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "kfc": {
+  "nome": "KFC",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "I Petali",
+    "lat": 44.7148917,
+    "lng": 10.6509601
+   }
+  ],
+  "voto": 6,
+  "voti": {},
+  "categorie": [
+   "Fast food"
+  ],
+  "prezzo": 1,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "old-wild-west": {
+  "nome": "Old Wild West",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Via Gagarin 9",
+    "lat": 44.6684583,
+    "lng": 10.5995643
+   },
+   {
+    "nome": "I Petali",
+    "lat": 44.7151454,
+    "lng": 10.6510952
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Hamburger",
+   "Carne"
+  ],
+  "prezzo": 2,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "roadhouse": {
+  "nome": "Roadhouse",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "I Petali",
+    "lat": 44.7145981,
+    "lng": 10.6512126
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Carne",
+   "Hamburger"
+  ],
+  "prezzo": 2,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-piadineria": {
+  "nome": "La Piadineria",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Via dei Gonzaga 55",
+    "lat": 44.7234001,
+    "lng": 10.6214205
+   },
+   {
+    "nome": "I Petali",
+    "lat": 44.714701,
+    "lng": 10.6506093
+   },
+   {
+    "nome": "Via Copernico 26/C",
+    "lat": 44.7115129,
+    "lng": 10.6181762
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Piadine",
+   "Fast food"
+  ],
+  "prezzo": 2,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "giustospirito": {
+  "nome": "Giustospirito",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Reggio Emilia – Via F.lli Cervi 312",
+    "lat": 44.7178001,
+    "lng": 10.5750837
+   }
+  ],
+  "voto": 8.5,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto",
+   "Hamburger",
+   "Pub",
+   "Primi e cucina italiana",
+   "Panini"
+  ],
+  "prezzo": 2,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Fa quasi tutte le cucine: pizza, hamburger, pasta. Anche da asporto.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "il-favo": {
+  "nome": "Il Favo",
+  "catena": false,
+  "luogo": "Via A. Gramsci 10, Cadelbosco di Sopra",
+  "sedi": [
+   {
+    "nome": "Via A. Gramsci 10, Cadelbosco di Sopra",
+    "lat": 44.776053,
+    "lng": 10.633791
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "Cucina tradizionale normale, nulla di eccezionale.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-vecchia-reggio": {
+  "nome": "La Vecchia Reggio",
+  "catena": false,
+  "luogo": "Via Giovanni Rinaldi 126/10, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Giovanni Rinaldi 126/10, Reggio Emilia",
+    "lat": 44.7322096,
+    "lng": 10.5810126
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "tabarin": {
+  "nome": "Tabarin",
+  "catena": false,
+  "luogo": "Galleria Santa Maria 1/B, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Galleria Santa Maria 1/B, Reggio Emilia",
+    "lat": 44.6983986,
+    "lng": 10.6300707
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "osteria-chilometro-zero": {
+  "nome": "Osteria Chilometro Zero",
+  "catena": false,
+  "luogo": "Via W. A. Mozart 40, Massenzatico (RE)",
+  "sedi": [
+   {
+    "nome": "Via W. A. Mozart 40, Massenzatico (RE)",
+    "lat": 44.7252713,
+    "lng": 10.6768552
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "da-probo": {
+  "nome": "Da Probo",
+  "catena": false,
+  "luogo": "Via Provinciale Nord 13, Bagnolo in Piano",
+  "sedi": [
+   {
+    "nome": "Via Provinciale Nord 13, Bagnolo in Piano",
+    "lat": 44.7790281,
+    "lng": 10.6760125
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "gemmi": {
+  "nome": "Gemmi",
+  "catena": false,
+  "luogo": "Via G. Marconi 2, Cadelbosco di Sotto",
+  "sedi": [
+   {
+    "nome": "Via G. Marconi 2, Cadelbosco di Sotto",
+    "lat": 44.8036555,
+    "lng": 10.6182437
+   }
+  ],
+  "voto": 2,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "Decisamente no",
+  "consiglio": "",
+  "descrizione": "Tremendo.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "canossa": {
+  "nome": "Canossa",
+  "catena": false,
+  "luogo": "Via Roma 37b, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Roma 37b, Reggio Emilia",
+    "lat": 44.7006378,
+    "lng": 10.635273
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "bistrot-canossa": {
+  "nome": "Bistrot Canossa",
+  "catena": false,
+  "luogo": "Piazza Antonio Fontanesi, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Piazza Antonio Fontanesi, Reggio Emilia",
+    "lat": 44.6946765,
+    "lng": 10.6308145
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-spaghetteria": {
+  "nome": "La Spaghetteria",
+  "catena": false,
+  "luogo": "Via Emilia Santo Stefano, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Emilia Santo Stefano, Reggio Emilia",
+    "lat": 44.7005852,
+    "lng": 10.6249725
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Primi e cucina italiana"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "cantina-garibaldi": {
+  "nome": "Cantina Garibaldi",
+  "catena": false,
+  "luogo": "Via G. Di Vittorio 4, Puianello",
+  "sedi": [
+   {
+    "nome": "Via G. Di Vittorio 4, Puianello",
+    "lat": 44.6273004,
+    "lng": 10.5674884
+   }
+  ],
+  "voto": 5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale"
+  ],
+  "prezzo": 3,
+  "tornerei": "No",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "osteria-in-scandiano": {
+  "nome": "Osteria in Scandiano",
+  "catena": false,
+  "luogo": "Via Palazzina 40, Scandiano",
+  "sedi": [
+   {
+    "nome": "Via Palazzina 40, Scandiano",
+    "lat": 44.6046653,
+    "lng": 10.693749
+   }
+  ],
+  "voto": 9.5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale",
+   "Cena speciale"
+  ],
+  "prezzo": 4,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "dispensa-emilia": {
+  "nome": "Dispensa Emilia",
+  "catena": false,
+  "luogo": "I Petali, Piazzale Atleti Azzurri d'Italia 5, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "I Petali, Piazzale Atleti Azzurri d'Italia 5, Reggio Emilia",
+    "lat": 44.7149747,
+    "lng": 10.6508338
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale",
+   "Gnocco e tigelle"
+  ],
+  "prezzo": 3,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "ca-matilde": {
+  "nome": "Ca' Matilde",
+  "catena": false,
+  "luogo": "Via della Polita 14, Quattro Castella",
+  "sedi": [
+   {
+    "nome": "Via della Polita 14, Quattro Castella",
+    "lat": 44.6516492,
+    "lng": 10.5325885
+   }
+  ],
+  "voto": 10,
+  "voti": {},
+  "categorie": [
+   "Cena speciale",
+   "Pesce"
+  ],
+  "prezzo": 5,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Ristorante stellato Michelin: gioca in un'altra categoria.",
+  "target": "",
+  "stellato": true,
+  "stato": "provato"
+ },
+ "polis": {
+  "nome": "Polis",
+  "catena": false,
+  "luogo": "Via Garonna 13 D/E, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Garonna 13 D/E, Reggio Emilia",
+    "lat": 44.7227266,
+    "lng": 10.5595807
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Pesce",
+   "Cucina pugliese"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Cucina pugliese, buona. Prezzi onestissimi per mangiare del pesce.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "mareluna": {
+  "nome": "Mareluna",
+  "catena": false,
+  "luogo": "Via XXV Luglio 28c, Calerno",
+  "sedi": [
+   {
+    "nome": "Via XXV Luglio 28c, Calerno",
+    "lat": 44.7526148,
+    "lng": 10.4735374
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Pesce"
+  ],
+  "prezzo": 4,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Ristorante gestito da persone tamarre che provano a essere eleganti. Buono ma molto costoso.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "l-eco-del-mare": {
+  "nome": "L'Eco del Mare",
+  "catena": false,
+  "luogo": "Via Crocioni 2/C, Albinea",
+  "sedi": [
+   {
+    "nome": "Via Crocioni 2/C, Albinea",
+    "lat": 44.6207086,
+    "lng": 10.6022035
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Pesce",
+   "Pizza al tavolo",
+   "Pizza da asporto"
+  ],
+  "prezzo": 4,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Nulla di speciale.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "villa-seta": {
+  "nome": "Villa Seta",
+  "catena": false,
+  "luogo": "Via Cantone Melli 28, Cadelbosco di Sopra",
+  "sedi": [
+   {
+    "nome": "Via Cantone Melli 28, Cadelbosco di Sopra",
+    "lat": 44.7958334,
+    "lng": 10.637867
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Cena speciale",
+   "Pesce"
+  ],
+  "prezzo": 4,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "Non mi era piaciuto.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "encuentro": {
+  "nome": "Encuentro",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Reggio Emilia – Via S. Martino 3",
+    "lat": 44.6955353,
+    "lng": 10.6357941
+   },
+   {
+    "nome": "Montecchio Emilia – Viale Marconi 30",
+    "lat": 44.699823,
+    "lng": 10.4443618
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Messicano"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "Merita il burrito. Da lasciar stare lo smash burger.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "la-miguelita": {
+  "nome": "La Miguelita",
+  "catena": false,
+  "luogo": "Piazza Cavicchioni 4, Albinea",
+  "sedi": [
+   {
+    "nome": "Piazza Cavicchioni 4, Albinea",
+    "lat": 44.6198594,
+    "lng": 10.6031193
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Messicano"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Si mangia molto bene.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "keko-oriental-taste": {
+  "nome": "Keko | Oriental Taste",
+  "catena": false,
+  "luogo": "Piazza Camillo Prampolini 1/F, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Piazza Camillo Prampolini 1/F, Reggio Emilia",
+    "lat": 44.6975609,
+    "lng": 10.6300722
+   }
+  ],
+  "voto": 8.5,
+  "voti": {},
+  "categorie": [
+   "Sushi"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Il miglior sushi.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "taberu": {
+  "nome": "Taberu",
+  "catena": false,
+  "luogo": "Via Luciano Fornaciari 3a, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Luciano Fornaciari 3a, Reggio Emilia",
+    "lat": 44.6968685,
+    "lng": 10.6314903
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Sushi"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "alpha-sushi": {
+  "nome": "Alpha Sushi",
+  "catena": false,
+  "luogo": "Via Omobono Tenni 132/M, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Omobono Tenni 132/M, Reggio Emilia",
+    "lat": 44.6724812,
+    "lng": 10.6004618
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Sushi"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "shibuya": {
+  "nome": "Shibuya",
+  "catena": false,
+  "luogo": "Via Louis Pasteur 123, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Louis Pasteur 123, Reggio Emilia",
+    "lat": 44.6777511,
+    "lng": 10.6898035
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Sushi"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "amy-sushi": {
+  "nome": "Amy Sushi",
+  "catena": false,
+  "luogo": "Via Fratelli Manfredi 1, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Fratelli Manfredi 1, Reggio Emilia",
+    "lat": 44.7065441,
+    "lng": 10.6259777
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Sushi"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "sushiko": {
+  "nome": "Sushiko",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Via Plauto (Pieve Modolena)",
+    "lat": 44.7144585,
+    "lng": 10.5836573
+   },
+   {
+    "nome": "Hotel Europa – Viale Olimpia",
+    "lat": 44.6940205,
+    "lng": 10.6416482
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Sushi"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "mennui": {
+  "nome": "Mennui",
+  "catena": false,
+  "luogo": "Viale Regina Margherita 18/A, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Viale Regina Margherita 18/A, Reggio Emilia",
+    "lat": 44.706917,
+    "lng": 10.6386193
+   }
+  ],
+  "voto": 8.5,
+  "voti": {},
+  "categorie": [
+   "Poke",
+   "Ramen e asiatico"
+  ],
+  "prezzo": 2,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Il miglior poke.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "loulou-poke": {
+  "nome": "Loulou Poke",
+  "catena": true,
+  "luogo": "",
+  "sedi": [
+   {
+    "nome": "Via Gramsci 1/B",
+    "lat": 44.710451,
+    "lng": 10.6413253
+   },
+   {
+    "nome": "Centro – Via Guido da Castello",
+    "lat": 44.6986334,
+    "lng": 10.6295752
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Poke"
+  ],
+  "prezzo": 2,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "violella": {
+  "nome": "Violella",
+  "catena": false,
+  "luogo": "Via E. Fermi, Fogliano (RE)",
+  "sedi": [
+   {
+    "nome": "Via E. Fermi, Fogliano (RE)",
+    "lat": 44.640622,
+    "lng": 10.653704
+   }
+  ],
+  "voto": 6,
+  "voti": {},
+  "categorie": [
+   "Pizza al tavolo",
+   "Pizza da asporto",
+   "Vegano"
+  ],
+  "prezzo": 3,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "Pizza scarsa.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "liquidisumisura": {
+  "nome": "LiquidisuMisura",
+  "catena": false,
+  "luogo": "Via Martiri di Cervarolo 46, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Martiri di Cervarolo 46, Reggio Emilia",
+    "lat": 44.6765199,
+    "lng": 10.6404995
+   }
+  ],
+  "voto": 9.5,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar",
+   "Rooftop"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "adognimodo": {
+  "nome": "Adognimodo",
+  "catena": false,
+  "luogo": "Via Emilia all'Ospizio 51, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Emilia all'Ospizio, Reggio Emilia",
+    "lat": 44.6922277,
+    "lng": 10.6486514
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "gran-roques": {
+  "nome": "Gran Roques",
+  "catena": false,
+  "luogo": "Via Luigi Settembrini 2/b, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Luigi Settembrini 2/b, Reggio Emilia",
+    "lat": 44.6713682,
+    "lng": 10.6375632
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "palapa": {
+  "nome": "Palapa",
+  "catena": false,
+  "luogo": "Via Omobono Tenni 130/a, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Omobono Tenni 130/a, Reggio Emilia",
+    "lat": 44.67211,
+    "lng": 10.6005692
+   }
+  ],
+  "voto": 7,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "kokonuts": {
+  "nome": "Kokonuts",
+  "catena": false,
+  "luogo": "Piazza Cavicchioni 5/A, Albinea",
+  "sedi": [
+   {
+    "nome": "Piazza Cavicchioni 5/A, Albinea",
+    "lat": 44.6195599,
+    "lng": 10.6031228
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "dimmelotu": {
+  "nome": "Dimmelotu",
+  "catena": false,
+  "luogo": "Piazza Antonio Fontanesi 6/CD, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Piazza Antonio Fontanesi 6/CD, Reggio Emilia",
+    "lat": 44.6941664,
+    "lng": 10.6311307
+   }
+  ],
+  "voto": 6,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar"
+  ],
+  "prezzo": 3,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "deridie-wine-drink": {
+  "nome": "Deridiè Wine & Drink",
+  "catena": false,
+  "luogo": "Piazza Antonio Fontanesi 4B, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Piazza Antonio Fontanesi 4B, Reggio Emilia",
+    "lat": 44.6944583,
+    "lng": 10.6307677
+   }
+  ],
+  "voto": 6.5,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar"
+  ],
+  "prezzo": 3,
+  "tornerei": "Forse",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "prestige": {
+  "nome": "Prestige",
+  "catena": false,
+  "luogo": "Via Ernesto Che Guevara 2, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Ernesto Che Guevara 2, Reggio Emilia",
+    "lat": 44.6810708,
+    "lng": 10.6345202
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "amnesia": {
+  "nome": "Amnesia",
+  "catena": false,
+  "luogo": "Via Plauto 1/a, Reggio Emilia",
+  "sedi": [
+   {
+    "nome": "Via Plauto 1/a, Reggio Emilia",
+    "lat": 44.7142955,
+    "lng": 10.5836465
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar",
+   "Narghilè"
+  ],
+  "prezzo": 3,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "bottega-dei-briganti": {
+  "nome": "Bottega dei Briganti",
+  "catena": false,
+  "luogo": "Via Salvador Allende 1/a, Orologia (Quattro Castella)",
+  "sedi": [
+   {
+    "nome": "Via Salvador Allende 1/a, Orologia (Quattro Castella)",
+    "lat": 44.635814,
+    "lng": 10.550307
+   }
+  ],
+  "voto": 8.5,
+  "voti": {},
+  "categorie": [
+   "Cocktail bar",
+   "Pub"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Voto come locale per bere la sera; gli hamburger sono ancora da provare.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "bottega-dei-briganti-hamburger": {
+  "nome": "Bottega dei Briganti",
+  "catena": false,
+  "luogo": "Via Salvador Allende 1/a, Orologia (Quattro Castella)",
+  "sedi": [
+   {
+    "nome": "Via Salvador Allende 1/a, Orologia",
+    "lat": 44.635814,
+    "lng": 10.550307
+   }
+  ],
+  "voto": null,
+  "voti": {},
+  "categorie": [
+   "Hamburger"
+  ],
+  "prezzo": 3,
+  "tornerei": "",
+  "consiglio": "",
+  "descrizione": "Provare gli hamburger.",
+  "target": "",
+  "stellato": false,
+  "stato": "da_provare"
+ },
+ "lago-di-gruma": {
+  "nome": "Lago di Gruma",
+  "catena": false,
+  "luogo": "Vicolo Lago 7, Campegine",
+  "sedi": [
+   {
+    "nome": "Vicolo Lago 7, Campegine",
+    "lat": 44.767807,
+    "lng": 10.5018777
+   }
+  ],
+  "voto": 8.5,
+  "voti": {},
+  "categorie": [
+   "Pesce",
+   "Cena speciale"
+  ],
+  "prezzo": 4,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Sala e servizio non sono il suo punto forte, ma nel piatto non delude: qui si viene per mangiare, e si mangia davvero bene.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "prater": {
+  "nome": "Prater",
+  "catena": false,
+  "luogo": "Via Roma 39, Sant'Ilario d'Enza",
+  "sedi": [
+   {
+    "nome": "Via Roma 39, Sant'Ilario d'Enza",
+    "lat": 44.7615017,
+    "lng": 10.4500764
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Pesce",
+   "Cena speciale"
+  ],
+  "prezzo": 5,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Indirizzo sicuro per una cena di pesce: piatti curati e molto buoni dall'inizio alla fine.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "da-poli-alla-stazione": {
+  "nome": "Da Poli alla Stazione",
+  "catena": false,
+  "luogo": "Viale Repubblica 10, Castelnovo di Sotto",
+  "sedi": [
+   {
+    "nome": "Viale Repubblica 10, Castelnovo di Sotto",
+    "lat": 44.8122723,
+    "lng": 10.5658805
+   }
+  ],
+  "voto": 8,
+  "voti": {},
+  "categorie": [
+   "Pesce"
+  ],
+  "prezzo": 4,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "arnaldo-clinica-gastronomica": {
+  "nome": "Arnaldo – Clinica Gastronomica",
+  "catena": false,
+  "luogo": "Piazza XXIV Maggio 3, Rubiera",
+  "sedi": [
+   {
+    "nome": "Piazza XXIV Maggio 3, Rubiera",
+    "lat": 44.6530188,
+    "lng": 10.781922
+   }
+  ],
+  "voto": 9.5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale",
+   "Cena speciale"
+  ],
+  "prezzo": 5,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Un pezzo di storia della cucina emiliana: è stato tra i primi ristoranti in Italia a ottenere la stella Michelin, poi persa. Il carrello dei bolliti è da applausi ed è il simbolo di una tavola che racconta il territorio.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "al-vedel": {
+  "nome": "Al Vèdel",
+  "catena": false,
+  "luogo": "Località Vedole 68, Colorno (PR)",
+  "sedi": [
+   {
+    "nome": "Località Vedole 68, Colorno (PR)",
+    "lat": 44.9222646,
+    "lng": 10.3592219
+   }
+  ],
+  "voto": 9.5,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale",
+   "Cena speciale"
+  ],
+  "prezzo": 5,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Un posto spettacolare: la cantina dei culatelli vale da sola la visita e va vista assolutamente. In tavola, cucina di livello altissimo.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "portichetto": {
+  "nome": "Portichetto",
+  "catena": false,
+  "luogo": "Via P. Nenni 26, Caprara (Campegine)",
+  "sedi": [
+   {
+    "nome": "Via P. Nenni 26, Caprara (Campegine)",
+    "lat": 44.7808929,
+    "lng": 10.5050181
+   }
+  ],
+  "voto": 7.5,
+  "voti": {},
+  "categorie": [
+   "Pesce"
+  ],
+  "prezzo": 4,
+  "tornerei": "Sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "bacca-bianca": {
+  "nome": "Osteria Baccabianca",
+  "catena": false,
+  "luogo": "Via Giorgio Amendola 103, Campegine",
+  "sedi": [
+   {
+    "nome": "Via Giorgio Amendola 103, Campegine",
+    "lat": 44.7949967,
+    "lng": 10.5447892
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Pesce",
+   "Cucina tradizionale",
+   "Cena speciale"
+  ],
+  "prezzo": 4,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Doppia anima, mare e tradizione, con materie prime sempre fresche. Servizio impeccabile e un rapporto qualità-prezzo difficile da battere.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "patrizia": {
+  "nome": "Patrizia",
+  "catena": false,
+  "luogo": "Via della Torre 29, Modena",
+  "sedi": [
+   {
+    "nome": "Via della Torre 29, Modena",
+    "lat": 44.6471006,
+    "lng": 10.9266635
+   }
+  ],
+  "voto": 10,
+  "voti": {},
+  "categorie": [
+   "Cucina tradizionale",
+   "Cena speciale"
+  ],
+  "prezzo": 5,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "Il locale giusto quando c'è da festeggiare qualcosa di importante. Cucina fuori dagli schemi, di livello da stellato, con lo spettacolo dello chef che cucina davanti a te al bancone.",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ },
+ "patty": {
+  "nome": "Patty",
+  "catena": false,
+  "luogo": "Corso Canalchiaro 61, Modena",
+  "sedi": [
+   {
+    "nome": "Corso Canalchiaro 61, Modena",
+    "lat": 44.6454415,
+    "lng": 10.923743
+   }
+  ],
+  "voto": 9,
+  "voti": {},
+  "categorie": [
+   "Hamburger"
+  ],
+  "prezzo": 3,
+  "tornerei": "Assolutamente sì",
+  "consiglio": "",
+  "descrizione": "",
+  "target": "",
+  "stellato": false,
+  "stato": "provato"
+ }
+}</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem('bite.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bite.'+k,JSON.stringify(v))}catch(e){}}};
+let places=Object.entries(JSON.parse($('#seed').textContent)).map(([id,p])=>({id,...p}));
+let live=false;
+const TOWNS=[["Cadelbosco di Sopra",44.7625,10.598],["Reggio Emilia (centro)",44.6977,10.6312],["Cadelbosco di Sotto",44.802,10.62],["Castelnovo di Sotto",44.81,10.565],["Bagnolo in Piano",44.764,10.673],["Correggio",44.771,10.78],["Novellara",44.845,10.728],["Guastalla",44.92,10.656],["Scandiano",44.597,10.689],["Rubiera",44.652,10.781],["Albinea",44.62,10.603],["Puianello",44.627,10.567],["Quattro Castella",44.636,10.472],["Cavriago",44.694,10.527],["Montecchio Emilia",44.7,10.446],["Sant'Ilario d'Enza",44.759,10.448],["Campegine",44.783,10.533]];
+const TORN=["Assolutamente sì","Sì","Forse","No","Decisamente no"];
+const tornAuto=v=>v>=8.5?TORN[0]:v>=7?TORN[1]:v>=6?TORN[2]:v>=3?TORN[3]:TORN[4];
+const tornCls=t=>({"Assolutamente sì":"t-as","Sì":"t-si","Forse":"t-fo","No":"t-no","Decisamente no":"t-dn"})[t]||'';
+const ICON={
+pizza:'<path d="M12 14Q32 4 52 14L32 56Z"/><circle cx="28" cy="20" r="3"/><circle cx="37" cy="27" r="3"/><circle cx="31" cy="36" r="3"/>',
+burger:'<path d="M12 28Q12 12 32 12Q52 12 52 28Z"/><path d="M9 35h46"/><path d="M12 41h40v3Q32 54 12 44Z"/>',
+pub:'<path d="M18 13h24l-3 40H21Z"/><path d="M42 21h6v15h-7"/><path d="M19 22h22"/>',
+glass:'<path d="M12 12h40L32 34Z"/><path d="M32 34v18M22 52h20M44 6l-8 14"/>',
+meat:'<path d="M14 31c0-12 14-18 26-14s14 18 6 26-20 10-26 4-6-8-6-16Z"/><circle cx="36" cy="30" r="5"/>',
+fish:'<path d="M7 32c10-13 31-14 41 0-10 14-31 13-41 0Z"/><path d="M48 32l10-9v18Z"/><circle cx="20" cy="30" r="2"/>',
+sushi:'<circle cx="32" cy="32" r="19"/><circle cx="32" cy="32" r="9"/><path d="M27 29l5 6 5-6"/>',
+bowl:'<path d="M9 30h46a23 23 0 0 1-46 0Z"/><path d="M21 24c2-6 8-9 11-9M34 22c4-5 11-5 13 0"/>',
+taco:'<path d="M8 44a24 24 0 0 1 48 0Z"/><path d="M16 37c4-4 8-2 10-6M30 33c4-2 8 0 10-4M42 35c2-2 5-2 6-4"/>',
+pot:'<path d="M12 26h40v16a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10Z"/><path d="M7 26h50M24 19c0-4 4-4 4-8M36 19c0-4 4-4 4-8"/>',
+star:'<path d="M32 8l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z"/>',
+wrap:'<path d="M10 40a22 12 0 0 0 44 0"/><path d="M10 40c6-14 38-14 44 0"/><path d="M20 34l6-6M34 32l6-6"/>'};
+const svgI=(k,w)=>`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="${w||3.5}" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</svg>`;
+const GROUPS=[
+ {k:'pizza',t:'Pizzerie',cats:["Pizza al tavolo","Pizza da asporto","Pizza al tegamino"]},
+ {k:'burger',t:'Hamburger',cats:["Hamburger"]},
+ {k:'pub',t:'Pub',cats:["Pub"]},
+ {k:'meat',t:'Carne',cats:["Carne","Argentino"]},
+ {k:'fish',t:'Pesce',cats:["Pesce"]},
+ {k:'sushi',t:'Sushi e poke',cats:["Sushi","Poke","Ramen e asiatico"]},
+ {k:'taco',t:'Messicano',cats:["Messicano"]},
+ {k:'pot',t:'Cucina tradizionale',cats:["Cucina tradizionale","Primi e cucina italiana","Gnocco e tigelle"]},
+ {k:'star',t:'Cena di coppia',cats:["Cena speciale"]},
+ {k:'glass',t:'Cocktail bar',cats:["Cocktail bar"]},
+ {k:'wrap',t:'Fast food e piadine',cats:["Fast food","Piadine","Panini"]}];
+const kind=p=>{if(p.stellato)return 'star';for(const c of (p.categorie||[])){const g=GROUPS.find(g=>g.cats.includes(c));if(g)return g.k}return 'pot'};
+const gi=k=>GROUPS.findIndex(g=>g.k===k);
+const colorsFor=k=>gi(k)%2===0?['var(--y)','var(--k)']:['#1c1c1c','var(--y)'];
+const cover=(p,cls)=>{const k=kind(p),[bg,fg]=colorsFor(k);return `<div class="${cls}" style="background:${bg};color:${fg}">${svgI(k)}${p.stellato?'<span class="badge">Stellato Michelin</span>':''}</div>`};
+const stars=v=>{let s='';for(let i=1;i<=10;i++)s+=`<span class="st ${v>=i?'f':v>=i-.5?'h':''}">★</span>`;return `<span class="stars" aria-label="${v} su 10">${s}</span>`};
+const fmt=v=>v==null?'–':String(v).replace('.',',');
+const euro=n=>'€'.repeat(Math.max(1,Math.min(5,n||1)));
+const hav=(a,b,c,d)=>{const t=x=>x*Math.PI/180,dl=t(c-a),dg=t(d-b);const h=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dg/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const S={cats:new Set(LS.get('cats',[])),prices:new Set(),q:'',sort:LS.get('sort','voto'),rad:LS.get('rad',20),onlyR:LS.get('onlyR',false),hideNo:LS.get('hideNo',true),pos:LS.get('pos',{n:"Cadelbosco di Sopra",lat:44.7625,lng:10.598}),tab:'esplora',pick:false,view:LS.get('view','cat'),nSlot:LS.get('nSlot',5),slotMode:'rand',mine:new Set(LS.get('mine',[])),cand:[]};
+const dist=p=>Math.min(...(p.sedi||[]).map(s=>hav(S.pos.lat,S.pos.lng,s.lat,s.lng)),9999);
+const tornOf=p=>p.tornerei||(p.voto!=null?tornAuto(p.voto):'');
+const hasCat=(p,c)=>{const cs=p.categorie||[];return c==="Pizza da asporto"?(cs.includes(c)||cs.includes("Pizza al tavolo")):cs.includes(c)};
+const inGroup=(p,g)=>g.cats.some(c=>hasCat(p,c));
+function filtered(todo){
+  const q=S.q.trim().toLowerCase();
+  return places.filter(p=>{
+    if(!todo&&p.stato==='da_provare')return false;
+    if(S.cats.size&&![...S.cats].some(k=>inGroup(p,GROUPS.find(g=>g.k===k))))return false;
+    if(S.prices.size&&!S.prices.has(p.prezzo))return false;
+    if(S.hideNo&&['No','Decisamente no'].includes(tornOf(p)))return false;
+    if(S.onlyR&&dist(p)>S.rad)return false;
+    if(q&&!(p.nome+' '+(p.categorie||[]).join(' ')+' '+(p.descrizione||'')+' '+(p.luogo||'')).toLowerCase().includes(q))return false;
+    return true});
+}
+const byVoto=(x,y)=>((y.voto??-1)-(x.voto??-1))||x.nome.localeCompare(y.nome,'it');
+function sorted(a){const k=S.sort;return a.slice().sort((x,y)=>k==='dist'?dist(x)-dist(y):k==='nome'?x.nome.localeCompare(y.nome,'it'):k==='prezzo'?(x.prezzo-y.prezzo)||byVoto(x,y):byVoto(x,y))}
+const voteLine=p=>p.voto!=null?`<div class="vrow"><span class="vnum">${fmt(p.voto)}</span>${stars(p.voto)}</div>`:`<div class="tags"><span class="tag t-wait">${p.stato==='da_provare'?'Da provare':'Voto in arrivo'}</span></div>`;
+function cardHTML(p){const d=dist(p),t=tornOf(p);
+  return `<button class="card" data-id="${esc(p.id)}">${cover(p,'cover')}<div class="cbody"><div class="cname">${esc(p.nome)}</div>${voteLine(p)}
+  <div class="cmeta"><span>${euro(p.prezzo)}</span><span>·</span><span>${d<9999?fmt(d.toFixed(1))+' km':''}</span>${p.catena?`<span>· ${p.sedi.length} sedi</span>`:''}</div>
+  <div class="tags">${t?`<span class="tag ${tornCls(t)}">${esc(t)}</span>`:''}${(p.categorie||[]).slice(0,2).map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div></div></button>`}
+const miniHTML=p=>`<button class="mini" data-id="${esc(p.id)}">${cover(p,'cover')}<div class="cbody"><div class="cname">${esc(p.nome)}</div>${voteLine(p)}<div class="cmeta"><span>${euro(p.prezzo)}</span><span>· ${fmt(dist(p).toFixed(1))} km</span></div></div></button>`;
+
+function renderFilters(){
+  $('#cats').innerHTML=`<button class="chip ${S.cats.size?'':'on'}" data-c="">Tutto</button>`+GROUPS.map(g=>`<button class="chip ${S.cats.has(g.k)?'on':''}" data-c="${g.k}">${g.t}</button>`).join('');
+  $('#prices').innerHTML=[1,2,3,4,5].map(n=>`<button class="chip ${S.prices.has(n)?'on':''}" data-p="${n}">${euro(n)}</button>`).join('');
+  $('#posName').textContent=S.pos.gps?'Qui':S.pos.n.replace(' di Sopra','').replace(' (centro)','').replace('punto sulla mappa','Punto scelto');
+  $('#rad').value=S.rad;$('#radV').textContent=S.rad+' km';$('#onlyR').checked=S.onlyR;$('#hideNo').checked=S.hideNo;$('#sort').value=S.sort;
+  document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
+}
+function renderList(){
+  const a=filtered(false);
+  $('#count').textContent=`${a.length} ${a.length===1?'locale':'locali'}`;
+  if(!a.length){$('#list').innerHTML=`<div class="empty">Nessun locale con questi filtri.<br>Prova ad allargare il raggio o togliere qualche categoria.</div>`;return}
+  if(S.view==='cat'&&!S.q.trim()){
+    const gs=S.cats.size?GROUPS.filter(g=>S.cats.has(g.k)):GROUPS;
+    $('#list').innerHTML=gs.map(g=>{const items=sorted(a.filter(p=>inGroup(p,g)));if(!items.length)return '';const [bg,fg]=colorsFor(g.k);
+      return `<section class="grp"><div class="ghead"><h2><i style="background:${bg};color:${fg}">${svgI(g.k,4)}</i>${g.t}</h2><button data-all="${g.k}">Tutti (${items.length})</button></div><div class="rail">${items.map(miniHTML).join('')}</div></section>`}).join('');
+  } else $('#list').innerHTML=`<div class="list">${sorted(a).map(cardHTML).join('')}</div>`;
+}
+function renderTodo(){const a=places.filter(p=>p.stato==='da_provare');$('#todo').innerHTML=a.length?`<div class="list">${a.map(cardHTML).join('')}</div>`:`<div class="empty">La lista è vuota.</div>`}
+function renderTop(){
+  const tried=places.filter(p=>p.stato!=='da_provare'&&p.voto!=null);
+  const avg=tried.reduce((s,p)=>s+p.voto,0)/(tried.length||1);
+  const best=tried.slice().sort(byVoto);
+  const gsel=S.topG??0,g=GROUPS[gsel];
+  const sub=p=>g.k==='pizza'&&p.voti&&p.voti.Pizza!=null?p.voti.Pizza:g.k==='fish'&&p.voti&&p.voti.Pesce!=null?p.voti.Pesce:p.voto;
+  const gl=best.filter(p=>inGroup(p,g)).map(p=>({p,v:sub(p)})).sort((a,b)=>b.v-a.v).slice(0,10);
+  const d10=[10,9,8,7,6,5,4,3,2,1].map(v=>[v,tried.filter(p=>Math.floor(p.voto)===v).length]);const mx=Math.max(1,...d10.map(x=>x[1]));
+  const ri=(p,i,v)=>`<button class="ri" data-id="${esc(p.id)}"><span class="p">${i+1}</span><span class="n">${esc(p.nome)}</span><span class="vnum">${fmt(v)}</span></button>`;
+  $('#top').innerHTML=`<div class="sec"><div class="kpis"><div class="kpi"><b>${tried.length}</b><span>locali votati</span></div><div class="kpi"><b>${fmt(avg.toFixed(1))}</b><span>voto medio</span></div><div class="kpi"><b>${tried.filter(p=>tornOf(p)==='Assolutamente sì').length}</b><span>assolutamente sì</span></div></div></div>
+  <div class="sec"><h2>I migliori per categoria</h2><div class="chips" style="padding-bottom:10px">${GROUPS.map((x,i)=>`<button class="chip ${i===gsel?'on':''}" data-g="${i}">${x.t}</button>`).join('')}</div><div class="rank">${gl.map((x,i)=>ri(x.p,i,x.v)).join('')||'<div class="empty">Ancora niente qui.</div>'}</div></div>
+  <div class="sec"><h2>Top 10 assoluta</h2><div class="rank">${best.slice(0,10).map((p,i)=>ri(p,i,p.voto)).join('')}</div></div>
+  <div class="sec"><h2>Come voto</h2><div class="bars">${d10.map(([v,n])=>`<div class="br"><span>voto ${v}</span><div style="width:${n/mx*100}%"></div><b>${n}</b></div>`).join('')}</div></div>
+  <div class="sec"><h2>I peggiori</h2><div class="rank">${best.slice(-5).reverse().map((p,i)=>ri(p,i,p.voto)).join('')}</div></div>`;
+}
+
+/* sheet */
+function openSheet(h){$('#pan').innerHTML=`<button class="x" id="xbtn" aria-label="Chiudi">✕</button>`+h;$('#sheet').classList.add('on');$('#pan').scrollTop=0}
+function closeSheet(){$('#sheet').classList.remove('on')}
+$('#sheetBg').addEventListener('click',closeSheet);
+function openDetail(id){
+  const p=places.find(x=>x.id===id);if(!p)return;const t=tornOf(p);const sub=Object.entries(p.voti||{}).filter(([,v])=>v!=null);
+  const sedi=(p.sedi||[]).map(s=>({...s,d:hav(S.pos.lat,S.pos.lng,s.lat,s.lng)})).sort((a,b)=>a.d-b.d);
+  openSheet(`${cover(p,'hero')}<div class="dbody"><h2>${esc(p.nome)}</h2>
+  ${p.voto!=null?`<div class="big"><span class="vnum">${fmt(p.voto)}</span>${stars(p.voto)}</div>`:voteLine(p)}
+  ${sub.length?`<div class="subv">${sub.map(([k,v])=>`<span>${esc(k)} <b class="num" style="color:var(--y)">${fmt(v)}</b>/10</span>`).join('')}</div>`:''}
+  <div class="tags"><span class="tag">${euro(p.prezzo)}</span>${t?`<span class="tag ${tornCls(t)}">Ci tornerei: ${esc(t)}</span>`:''}${p.consiglio?`<span class="tag">Consiglio: ${esc(p.consiglio)}</span>`:''}${p.stellato?'<span class="tag t-as">Stellato Michelin · gioca in un’altra categoria</span>':''}</div>
+  <div class="tags">${(p.categorie||[]).map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div>
+  ${p.descrizione?`<p class="desc">${esc(p.descrizione)}</p>`:''}${p.target?`<p class="desc"><b>Chi ci trovi:</b> ${esc(p.target)}</p>`:''}
+  <div class="lbl">${p.catena?'Sedi della catena':'Dove si trova'}</div>
+  <div class="sedi">${sedi.map(s=>`<div class="sede"><span>${esc(s.nome||p.luogo)}<br><small style="color:var(--muted)">${fmt(s.d.toFixed(1))} km da ${esc(S.pos.n)}</small></span><a href="https://www.google.com/maps/search/?api=1&query=${s.lat}%2C${s.lng}" target="_blank" rel="noopener">Apri in Maps</a></div>`).join('')}</div></div>`);
+}
+$('#pan').addEventListener('click',e=>{
+  if(e.target.closest('#xbtn'))return closeSheet();
+  const tw=e.target.closest('[data-town]');if(tw){const t=TOWNS[+tw.dataset.town];setPos({n:t[0],lat:t[1],lng:t[2]});closeSheet();return}
+  if(e.target.closest('#gps'))return useGPS();
+  if(e.target.closest('#pickmap')){closeSheet();S.pick=true;go('mappa');$('#pickhint').style.display='block'}
+});
+
+/* position */
+function setPos(p){S.pos=p;LS.set('pos',p);if(p.gps)LS.set('gpsOk',true);renderAll()}
+$('#posBtn').addEventListener('click',()=>openSheet(`<div class="dbody"><h2>Dove sei?</h2><button class="btn pri" id="gps">Usa la mia posizione</button><div class="err" id="gpserr"></div><button class="btn" id="pickmap">Scegli sulla mappa</button><div class="lbl">Oppure scegli un paese</div><div class="towns">${TOWNS.map((t,i)=>`<button data-town="${i}">${esc(t[0])}</button>`).join('')}</div></div>`));
+function useGPS(){const e=$('#gpserr');if(!navigator.geolocation){e.textContent='Questo telefono non dà la posizione.';return}e.textContent='Cerco la posizione…';
+  navigator.geolocation.getCurrentPosition(p=>{setPos({n:'la tua posizione',lat:p.coords.latitude,lng:p.coords.longitude,gps:true});closeSheet()},()=>{e.textContent='Posizione non disponibile: controlla di aver dato il permesso.'},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}
+
+/* map */
+let LM=null,layer=null,meL=null;
+const pinCol=p=>p.voto==null?'#0d0d0d':p.voto>=8.5?'#FFD60A':p.voto>=7?'#fafafa':p.voto>=6?'#8a8a8a':'#ff5a4e';
+function drawMap(){
+  if(!window.L){$('#pickhint').style.display='block';$('#pickhint').textContent='La mappa si sta caricando…';setTimeout(()=>{if(window.L){$('#pickhint').style.display=S.pick?'block':'none';$('#pickhint').textContent='Tocca la mappa per scegliere dove sei';drawMap()}},1200);return}
+  if(!LM){LM=L.map('map',{zoomControl:false}).setView([S.pos.lat,S.pos.lng],11);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'}).addTo(LM);
+    L.control.zoom({position:'topright'}).addTo(LM);
+    LM.on('click',e=>{if(!S.pick)return;S.pick=false;$('#pickhint').style.display='none';setPos({n:'punto sulla mappa',lat:e.latlng.lat,lng:e.latlng.lng})});
+    layer=L.layerGroup().addTo(LM);meL=L.layerGroup().addTo(LM)}
+  setTimeout(()=>LM.invalidateSize(),60);
+  layer.clearLayers();meL.clearLayers();
+  const pts=[];filtered(true).forEach(p=>(p.sedi||[]).forEach(s=>pts.push([p,s])));
+  pts.sort((a,b)=>(a[0].voto??0)-(b[0].voto??0));
+  pts.forEach(([p,s])=>{const m=L.circleMarker([s.lat,s.lng],{radius:9,color:p.voto==null?'#FFD60A':'#0d0d0d',weight:2,fillColor:pinCol(p),fillOpacity:1});m.bindTooltip(p.nome);m.on('click',()=>{if(!S.pick)openDetail(p.id)});m.addTo(layer)});
+  L.circle([S.pos.lat,S.pos.lng],{radius:S.rad*1000,color:'#FFD60A',weight:1.5,dashArray:'6 5',fillOpacity:.05,interactive:false}).addTo(meL);
+  L.circleMarker([S.pos.lat,S.pos.lng],{radius:9,color:'#0d0d0d',weight:3,fillColor:'#FFD60A',fillOpacity:1,interactive:false}).addTo(meL);
+}
+$('#meBtn').addEventListener('click',()=>{if(LM)LM.setView([S.pos.lat,S.pos.lng],13)});
+
+/* slot */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function pool(){return filtered(false)}
+function drawCand(){
+  if(S.slotMode==='rand'){S.cand=S.cand.filter(id=>places.some(p=>p.id===id));if(!S.cand.length)reroll()}
+  else S.cand=[...S.mine].filter(id=>places.some(p=>p.id===id));
+  const list=S.cand.map(id=>places.find(p=>p.id===id));
+  $('#candLbl').textContent=`In gara: ${list.length} ${list.length===1?'locale':'locali'}`;
+  $('#cand').innerHTML=list.map(p=>`<button class="chip" data-rm="${esc(p.id)}">${esc(p.nome)}<span class="x">✕</span></button>`).join('')||'<span class="lbl">Nessun locale: '+(S.slotMode==='rand'?'allarga i filtri in Esplora.':'spunta qualche locale qui sopra.')+'</span>';
+  $('#nVal').textContent=S.nSlot;
+  document.querySelectorAll('#slotMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.slotMode));
+  $('#randBox').style.display=S.slotMode==='rand'?'':'none';$('#mineBox').style.display=S.slotMode==='mine'?'':'none';
+  if(S.slotMode==='mine')drawPicker();
+  fillReels(list.length?list:places.slice(0,3));
+}
+function reroll(){S.cand=shuffle(pool()).slice(0,S.nSlot).map(p=>p.id)}
+function drawPicker(){const q=($('#pq').value||'').toLowerCase();const a=places.filter(p=>p.stato!=='da_provare'&&(!q||p.nome.toLowerCase().includes(q))).sort((x,y)=>x.nome.localeCompare(y.nome,'it'));
+  $('#picker').innerHTML=a.map(p=>`<label><input type="checkbox" data-pk="${esc(p.id)}" ${S.mine.has(p.id)?'checked':''}> ${esc(p.nome)}</label>`).join('')}
+const reelSeq=(list,n,end)=>{const s=[];for(let i=0;i<n;i++)s.push(kind(list[Math.floor(Math.random()*list.length)]));s.push(end);return s};
+function fillReels(list){for(let r=0;r<3;r++){const ul=$('#r'+r);ul.style.transition='none';ul.style.transform='translateY(0)';ul.innerHTML=`<li>${svgI(kind(list[r%list.length]),4)}</li>`}}
+function buildBulbs(){document.querySelectorAll('.bulbs').forEach(b=>b.innerHTML='<span></span>'.repeat(11))}
+$('#spin').addEventListener('click',()=>{
+  const list=S.cand.map(id=>places.find(p=>p.id===id)).filter(Boolean);
+  if(list.length<2){$('#screen').textContent=list.length?list[0].nome:'Aggiungi almeno 2 locali';return}
+  const win=list[Math.floor(Math.random()*list.length)],wk=kind(win);
+  const m=$('#machine');m.classList.add('spin','pull');setTimeout(()=>m.classList.remove('pull'),650);
+  $('#spin').disabled=true;$('#won').innerHTML='';
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const times=[1700,2300,2900];
+  for(let r=0;r<3;r++){const ul=$('#r'+r);const seq=reelSeq(list,18+r*6,wk);ul.style.transition='none';ul.style.transform='translateY(0)';ul.innerHTML=seq.map(k=>`<li>${svgI(k,4)}</li>`).join('');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ul.style.transition=reduce?'none':`transform ${times[r]}ms cubic-bezier(.15,.7,.18,1)`;ul.style.transform=`translateY(-${(seq.length-1)*92}px)`}))}
+  let i=0;const sc=$('#screen');const tick=setInterval(()=>{sc.textContent=list[i++%list.length].nome},110);
+  setTimeout(()=>{clearInterval(tick);sc.textContent=win.nome;m.classList.remove('spin');$('#spin').disabled=false;$('#won').innerHTML=`<div class="list" style="padding:0">${cardHTML(win)}</div>`;$('#won').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});if(navigator.vibrate)try{navigator.vibrate([60,40,120])}catch(e){}},reduce?50:times[2]+100);
+});
+$('#slotMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.slotMode=b.dataset.m;drawCand()});
+$('#nMinus').addEventListener('click',()=>{S.nSlot=Math.max(2,S.nSlot-1);LS.set('nSlot',S.nSlot);reroll();drawCand()});
+$('#nPlus').addEventListener('click',()=>{S.nSlot=Math.min(15,S.nSlot+1);LS.set('nSlot',S.nSlot);reroll();drawCand()});
+$('#reroll').addEventListener('click',()=>{reroll();drawCand()});
+$('#cand').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const id=b.dataset.rm;S.cand=S.cand.filter(x=>x!==id);if(S.slotMode==='mine'){S.mine.delete(id);LS.set('mine',[...S.mine])}drawCand()});
+$('#picker').addEventListener('change',e=>{const c=e.target.closest('[data-pk]');if(!c)return;c.checked?S.mine.add(c.dataset.pk):S.mine.delete(c.dataset.pk);LS.set('mine',[...S.mine]);drawCand()});
+$('#pq').addEventListener('input',drawPicker);
+
+/* wiring */
+function go(t){S.tab=t;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  if(t==='mappa')drawMap();if(t==='top')renderTop();if(t==='decidi')drawCand();if(t==='prova')renderTodo();window.scrollTo(0,0)}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
+document.addEventListener('click',e=>{const c=e.target.closest('.card,.ri,.mini');if(c)openDetail(c.dataset.id)});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(b){S.cats=new Set([b.dataset.all]);S.view='list';LS.set('view','list');renderAll();window.scrollTo(0,0)}});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;if(!c)S.cats.clear();else S.cats.has(c)?S.cats.delete(c):S.cats.add(c);LS.set('cats',[...S.cats]);renderAll()});
+$('#prices').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const n=+b.dataset.p;S.prices.has(n)?S.prices.delete(n):S.prices.add(n);renderAll()});
+$('#viewSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;S.view=b.dataset.v;LS.set('view',S.view);renderAll()});
+$('#moreBtn').addEventListener('click',()=>{$('#filters').classList.toggle('on');$('#moreBtn').classList.toggle('on')});
+$('#top').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){S.topG=+b.dataset.g;renderTop()}});
+$('#q').addEventListener('input',e=>{S.q=e.target.value;renderList()});
+$('#rad').addEventListener('input',e=>{S.rad=+e.target.value;LS.set('rad',S.rad);$('#radV').textContent=S.rad+' km';renderList()});
+$('#onlyR').addEventListener('change',e=>{S.onlyR=e.target.checked;LS.set('onlyR',S.onlyR);renderAll()});
+$('#hideNo').addEventListener('change',e=>{S.hideNo=e.target.checked;LS.set('hideNo',S.hideNo);renderAll()});
+$('#sort').addEventListener('change',e=>{S.sort=e.target.value;LS.set('sort',S.sort);renderList()});
+function renderAll(){renderFilters();renderList();if(S.tab==='mappa')drawMap();if(S.tab==='top')renderTop();if(S.tab==='decidi')drawCand();if(S.tab==='prova')renderTodo()}
+function setMode(){const n=places.filter(p=>p.stato!=='da_provare').length;$('#sub').textContent=`${n} posti provati, votati su 10`;$('#mode').textContent=live?'':''}
+buildBulbs();renderAll();setMode();
+fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{places=Object.entries(d).map(([id,p])=>({id,...p}));live=true;setMode();renderAll()}).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(LS.get('gpsOk',false)&&navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>setPos({n:'la tua posizione',lat:p.coords.latitude,lng:p.coords.longitude,gps:true}),()=>{},{timeout:8000,maximumAge:300000});
+}
+</script>
+</body>
+</html>

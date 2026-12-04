@@ -1,0 +1,1 @@
+{"name": "Bite", "short_name": "Bite", "description": "I locali che ho provato, votati su 10.", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#FFD60A", "theme_color": "#FFD60A", "lang": "it", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
